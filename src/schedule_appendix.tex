@@ -1,0 +1,100 @@
+\section{Finite schedules for the first-sign reader}\label{sched}
+\newcommand{\D}{D_{\mathrm{rel}}}\newcommand{\K}{\mathcal K}\newcommand{\A}{\mathcal A}\newcommand{\se}{C_{\mathrm{sep}}}
+Throughout this section $\se$ refers to first sign. We prove the variational formula for the coefficient of $L$ at fixed $q$. For comparison, $c_-$ denotes the infimum of $D(B\Vert T)/t$ over $(B,t)\in\K$ with $t>0$, and $c_+$ adds the constraint $m(B)=q$. The definitions below use the four outcome probabilities in the specified order.
+\subsection{Model and schedules}
+Each pair is measured in the basis $00,11,+,-$, with $\pm$ the normalized symmetric and antisymmetric single-excitation states. Only the first sign matters (fair guess if absent); the alternative encoding flips the sign by applying $Z$ to the first qubit of every pair. The bias $d$ is the mean first sign before encoding, with an absent sign counted as zero. The objective is relative entropy to the product thermal state of qubits with excitation probability $q$, required also as the marginal of each input qubit. One may impose stationarity by averaging over the total excitation phase. This preserves the record, the thermal marginals and separability, and can only decrease the cost. Separability means a mixture of products over individual qubits. Write
+\begin{align*}
+ u(p)&=2p(1-p),\quad A(p)=1-u(p),\quad \ell(p)=-\ln A(p),\\
+ T&=((1-q)^2,q^2,q(1-q),q(1-q)),\\
+ P(p)&=((1-p)^2,p^2,u(p),0),\quad m(B)=B_{11}+(B_++B_-)/2,\\
+ \K&=\operatorname{conv}\{(P(p),\ell(p)):0\le p\le1\}.
+\end{align*}
+In this basis $P(p)$ is the separable state formed by averaging two copies of a pure qubit with population $p$ over a common phase. Write $a(B)=\D(B\Vert T)$, $b(x)=2D_{\rm bin}(x\Vert q)$. The independent thermal pair with population $x$ has cost $b(x)$ and is diagonal in the same basis. Among pair laws of mean $x$ it minimizes $a$, by the Gibbs identity. Logs are natural. Padding by thermal pairs leaves the bias and cost unchanged; the infimum over $n$ is the fixed-$d$ infinite-length limit.
+
+A finite schedule has a length $N$ and finitely many rows $h$ of weights $w_h>0$ summing to one. Each row has a prefix $1\le J_h\le N$. For $j\le J_h$ select $(B_{hj},t_{hj})\in\K$ and charge $a(B_{hj})$; set $x_{hj}=m(B_{hj})$. For $j>J_h$ choose $x_{hj}\in[0,1]$, charge $b(x_{hj})$ and set $t_{hj}=0$. Require
+\[
+ \sum_h w_h x_{hj}=q\quad(1\le j\le N),\qquad
+ S=\min_h\sum_j t_{hj}>0.
+\]
+Denote by $G$ the sum over columns of the weighted charges. Our formula is
+\[
+ \boxed{\displaystyle c(q)=\inf_{\text{finite schedules}} G/S.}
+\]
+The corresponding asymptotic assertion is $\lim_{L\to\infty}\se^*/L=c(q)$. For $0<q<1/2$ we show $1/2<c_-<c(q)<c_+<k_q$, while $c(1/2)=1/2$. The label $h$ is chosen before reading and remains hidden from the receiver. Both site marginals in each physical pair will be identical, regardless of the original decomposition in the converse.
+
+\subsection{Achievability by parallel copies with a common row}
+Fix one schedule. For each active entry choose a finite convex representation in $\K$. Within row $h$ put $k$ copies of each column consecutively before going to the next column. In each active column approximate the proportions of its populations $p$ by integer counts totaling $k$, with uniformly bounded rounding errors. The resulting sum of populations differs from $kx_{hj}$ by $O(1)$. Restore this sum exactly by increasing or decreasing the populations within $[0,1]$ monotonically until the discrepancy is exhausted; the required total change is the discrepancy, and feasibility follows from $0\le kx_{hj}\le k$. As $\ell$ and $P$ are Lipschitz, the total progress is $kt_{hj}+O(1)$ and the average pair law $\bar B_{hj}=B_{hj}+O(1/k)$. Use the corresponding states $P(p)$, uniformly permuted within that column. For inactive columns use $k$ independent thermal pairs of population $x_{hj}$. Mix these row preparations with probabilities $w_h$.
+
+Every physical site is exactly thermal after mixing; there are no inter-column quantum operations and the input is stationary and fully separable. Within a row, no active site can produce a minus sign. Its all-even prefix probability is the product of the $A(p)$, unchanged by permutations. The suffix has zero bias. Hence the deficit of the mixture is at most $\exp(-kS+C_0)$ for a constant depending on the fixed schedule, not $k$. If the repair of the population sum creates a new partially adjusted value, it creates at most one such value per column (move entries sequentially to 0 or 1). The number of distinct populations is thus bounded independently of $k$.
+
+For a permuted active column the entropy charge is at most
+\[
+ k\D(\bar B_{hj}\Vert T)+O(\ln(k+1)).
+\]
+Indeed iid population flags with the empirical proportions have this fixed type with probability at least $(k+1)^{-s}$ for $s$ flag values: the empirical counts are a multinomial mode, as can also be seen from successive count transfers toward those counts. Conditioning on that type and applying the same product pair channel costs at most $s\ln(k+1)$ in relative entropy by data processing~\cite{info}. The product-reference chain identity separates the marginal cost shown above. Convexity over rows gives cost at most $kG+o(k)$. Choose $k=\lceil(L+C_0)/S\rceil$ for all sufficiently large $L$. This proves the limsup bound, without an exchange of limits or an assumption about optimal register lengths.
+
+\subsection{Converse: converting a physical input to a schedule}
+Take any finite feasible state at deficit at most $e^{-L}$ of cost $C=O(L)$. Such a bound suffices for near-minimizers since $\lceil L/\ell(q)\rceil$ independent $P(q)$ pairs give a feasible linear-cost competitor. Resolve the input into a finite classical mixture of pure single-qubit products labeled by $\alpha$. Components need not be stationary or thermal. For a given component let $e_i$ be its deficit on the suffix starting at $i$, $e_{n+1}=1$. Let $z_i,x_i$ be its minus and even probabilities, and $p_i$ the mean of the two qubit populations. Independence within this component gives
+\[
+ e_i=2z_i+x_i e_{i+1},\qquad 2z_i+x_i t\ge A(p_i)t\quad(0\le t\le1).
+\]
+For the inequality, if the two populations are $p_i\pm v$, then $x_i=A(p_i)-2v^2$ and the mean sign is at most $2\sqrt{(p_i^2-v^2)((1-p_i)^2-v^2)}\le u(p_i)$, so $2z_i\ge2v^2$. No upper bound of one on actual suffix deficits is needed.
+
+Set $\delta=1/L$ for large $L$. Let $J$ be the number of sites (pair positions) before the first suffix with $e_i\ge\delta$. It lies between zero and $n$. Throughout that prefix $z_i<\delta/2$. Iterating the displayed lower estimate starting at $\delta$ yields $e_1\ge\delta\exp(-\sum_{i\le J}\ell(p_i))$. Call a label good if $e_1\le e^{-L+\sqrt L}$. Markov's inequality bounds the total bad weight $\eta$ by $e^{-\sqrt L}$. Every good label has
+\[
+ \sum_{i\le J}\ell(p_i)\ge L-\sqrt L-\ln L,
+\]
+so in particular $J\ge1$ there. Use a coarse label $H$ equal to $J$ on good components and zero on the bad ones. Write $\pi_h=\Pr(H=h)$, and $U_{hj}$ for the full four-outcome pair distribution conditional on $H=h$.
+
+\textbf{Why conditioning is cheap even if $n$ is enormous.} Measuring the full word for analysis, revealing $H$ increases the mean relative entropy by at most its Shannon entropy $\mathcal H(H)$. The product reference then gives
+\[
+ \sum_{h,j}\pi_h a(U_{hj})\le C+\mathcal H(H).
+\]
+For $h>0,j\le h$, the conditional minus probability is less than $\delta/2$. Thus $a(U_{hj})\ge b_0>0$ for large $L$, with $b_0$ depending only on $q$, by the binary test for minus. If $v=\E H$, then $b_0 v\le C+\mathcal H(H)$, while $\mathcal H(H)\le 1+\ln(1+v)$ by comparison with a geometric variable of the same mean. To close the estimate choose a constant $K_0$ with $1+\ln(1+x)\le b_0 x/2+K_0$ for all $x\ge0$; such a constant exists by sublinear growth. Substitution gives $v\le2(C+K_0)/b_0$. Consequently $v=O(L)$ and $\mathcal H(H)=O(\ln L)$ uniformly in $n$. Bounding the disclosure by $\ln(n+1)$ instead would not suffice.
+
+\textbf{Restoring thermal means without paying for a long suffix.} Use one row for each $h>0$ of nonzero probability, with $w_h=\pi_h/(1-\eta)$ and $J_h=h$. Denote $x_{0j}=m(U_{0j})$ (arbitrary at $\eta=0$). For every such row set
+\[
+ x_{hj}=(1-\eta)m(U_{hj})+\eta x_{0j}.
+\]
+The column means are exactly $q$. For $j>h$, the inactive charge is at most $(1-\eta)a(U_{hj})+\eta a(U_{0j})$ by convexity and the minimum-cost property at fixed mean. In particular there is no error multiplied by $n$.
+
+For $j\le h$, let $(B_{hj},t_{hj})$ be the conditional expectation given $H=h$ of $(P(p'_j),\ell(p'_j))$ with $p'_j=(1-\eta)p_j+\eta x_{0j}$. These entries have the required means. By concavity of $\ell$ the progress of each row is at least $(1-\eta)(L-\sqrt L-\ln L)$. For pure pair products with $z=0$ the two spinors are parallel (the minus projector is antisymmetric), so their outcome law is exactly $P(p)$. By compactness and continuity, for $z\le\delta/2$ the law differs from $P(p)$ by $o(1)$ uniformly as $\delta\to0$. The adjustment $|p'_j-p_j|\le\eta$ also vanishes uniformly. Since $T$ has full support, entropy continuity~\cite{entropy} and boundedness of $\ln T_i$ on the four outcomes now give
+\[
+ a(B_{hj})\le (1-\eta)a(U_{hj})+\eta a(U_{0j})+o(1)
+\]
+uniformly over active entries. The weighted number of those entries is $v/(1-\eta)=O(L)$. Hence $G\le C+O(\ln L)+o(L)$ and $S\ge L-o(L)$. Applying the infimum formula to these finite schedules proves the liminf bound. This proof does not charge the entropy of the full product decomposition.
+
+\subsection{Strict inequalities and the role of asynchronous completion}
+Define $c_-=\min_{(B,t)\in\K,t>0}a(B)/t$. This minimum exists because $B_-=0$ implies $a(B)\ge-\ln(1-q(1-q))>0$. One has $a(B)=D_{\rm coarse}+B_+\ln2$ by combining the two signs, and $t\le2B_+\ln2$ by the chord bound for $-\ln(1-u)$. Equality in the latter requires support on $p\in\{0,1/2,1\}$, whereas vanishing coarse divergence requires $\E p=q,\E p^2=q^2$. Therefore $c_->1/2$ for $q<1/2$, and a constant half-filled active column attains $1/2$ at $q=1/2$.
+
+For $q\le r\le1/2$ set $B_r(x)=(1-x/r)P(0)+(x/r)P(r)$, $a_r(x)=a(B_r(x))$, $t_r(x)=x\ell(r)/r$ for $0\le x\le r$. Define $c_+=\min_r a_r(q)/t_r(q)$. At $r=q$ this ratio is $u(q)\ln2/\ell(q)$; its right derivative there is $2(1-2q)\ln2\,[\ell(q)-u(q)/A(q)]/\ell(q)^2<0$ for $q<1/2$. For the remaining strict comparisons assume $0<q<1/2$, so every minimizer has $r>q$.
+
+\textbf{Why $c_+$ is optimal for a single common finishing time.} For $(B,t)\in\K$ with mean $q$ write $r=\E p^2/q\ge q$. The law $B$ is determined by these moments. If $r\le1/2$, it is $B_r(q)$ and $t\le q\ell(r)/r$. To see this, size-bias the population distribution by $p/q$, obtaining mean $r$, and use the tangent of $g(p)=\ell(p)/p$ at $r$. This tangent majorizes $g$ on the whole unit interval: on $[0,1/2]$ the function $g(p)=\int_0^1\ell'(sp)ds$ is concave since $\ell'''\le0$ there; beyond $1/2$ this tangent is at least the tangent at $1/2$, namely $4\ln2(1-p)$, which dominates $g$ by the chord bound. If $r>1/2$, the same chord bound gives $t\le4q(1-r)\ln2\le t_{1/2}(q)$. For this range one must compare costs per unit progress. Write $D_c(r)$ for the divergence of $(1-2q+qr,qr,2q(1-r))$ from $((1-q)^2,q^2,2q(1-q))$. The moment law $B$ has
+\[
+ a(B)=D_c(r)+2q(1-r)\ln2,\qquad
+ D_c'(r)=q\ln\frac{(1-2q+qr)qr}{q^2(1-r)^2}.
+\]
+The derivative is positive for $q<r<1$ because the numerator exceeds the denominator by $q(r-q)$. For $1/2<r<1$ and $t>0$, use the bound on the actual progress $t$ derived above. The sign contribution divided by that bound is constant, and the coarse divergence increases while the bound decreases. Thus
+\begin{align*}
+ \frac{a(B)}{t}&\ge\frac12+\frac{D_c(r)}{4q(1-r)\ln2}
+ \ge\frac12+\frac{D_c(1/2)}{2q\ln2}\\
+ &=\frac{a_{1/2}(q)}{t_{1/2}(q)}\ge c_+ .
+\end{align*}
+When $t=0$ the claim is immediate, including $r=1$. In both cases $a(B)\ge c_+ t$. Averaging over rows at a column where every row is active can only decrease the charge by convexity. A single common prefix consequently cannot beat $c_+$.
+
+\textbf{Two different finishing times beat $c_+$.} Use a minimizing $r>q$. At $x=q$,
+\[
+ \left.\frac{d}{dx}\big(a_r(x)-c_+t_r(x)\big)\right|_{x=q}
+ =-\frac1q\ln\frac{1-2q+qr}{(1-q)^2}<0.
+\]
+Indeed $B_r$ is affine in $x$ and $a_r(q)=c_+t_r(q)$. Since $b(q)=b'(q)=0$, choose $s>0$ small so that $x=q+s<r$, $q-s>0$ and
+\[
+ a_r(x)-c_+t_r(x)+b(q-s)<0.
+\]
+Take two equally weighted rows. For the first $M$ columns use $B_r(q+\epsilon)$ on the early row and $B_r(q-\epsilon)$ on the late row, with $\epsilon=x/(2M)$. In the last column the early row is inactive at $q-s$, the late row active at $x$. All means are correct; the progress is equal on both rows by linearity of $t_r$. For large $M$ the first $M$ columns contribute only $O(M\epsilon^2)=o(1)$ to $G-c_+ S$ by Taylor's theorem. The last contributes half the fixed negative quantity above. This proves $c(q)<c_+$ with a finite schedule.
+
+\textbf{Why $c_-$ is not tight.} We now know $c_-\le c(q)<c_+$. On the compact slice of $\K$ with $m(B)=q$, the continuous function $a(B)-c_-t$ has a strictly positive minimum $\zeta$: use $a(B)\ge c_+t$ for $t>0$, and the absence of a minus for $t=0$. Every row must be active for at least $\lceil S/\ln2\rceil$ columns because $t\le\ln2$. In each of these initial columns the weighted average of the active entries lies in the mean-$q$ slice. Convexity of $a$ thus forces an excess of at least $\zeta$. All later excesses, including inactive costs, are nonnegative. Thus $G/S\ge c_-+\zeta/\ln2$. This proves the strict lower inequality.
+
+
+\subsection{Numerical bounds at quarter filling}
+At $q=1/4$ set $B=(0.5625000135796,0.0877296400448,0.3497703463756,0)$. Put $g_i=\ln(B_i/T_i)$ on its support. For $c_0=0.535544$ the function $G(p)=\sum_{i\ne-}P_i(p)g_i-c_0\ell(p)$ has positive minimum. The program \texttt{chart\_data.py} evaluates it on a mesh of spacing $1/8192$ using 55 decimal digits, then subtracts $(2|g_{00}+g_{11}-2g_+|+8c_0)/(8\cdot8192^2)$ to allow for interpolation and a rounding guard of $10^{-30}$. The remainder exceeds $10^{-8}$. To see why the correction suffices, $|\ell\,''(p)|\le8$ and the piecewise-linear interpolation error is at most the curvature bound times the squared mesh width divided by eight. Rounding uncertainty is eliminated by repeating the mesh calculation with the rational logarithm bounds in \texttt{rational.py}, described below. For any $(B',t)\in\K$, nonnegativity of $D(B'\Vert B)$ and averaging $G(p)$ give $a(B')-c_0t>10^{-8}$. Since $t\le\ln2$, this implies $c(q)\ge c_->c_0$. The upper bound follows from a one-column schedule mixing $p=0$ and $p=0.325375$ with mean $q$. Its cost divided by progress is below $0.537373$. These two numbers bracket the slope and neither is used as its exact value.

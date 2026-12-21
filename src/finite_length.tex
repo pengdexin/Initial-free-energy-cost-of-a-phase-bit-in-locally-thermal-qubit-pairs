@@ -1,0 +1,14 @@
+\subsection{Sufficient length for fixed noise}
+Fix $q$ and $0<\eps<1/2$. For every sequence $n/L\to\infty$, the same unrestricted coefficient holds at the available length $n$. More quantitatively, put $N=\min\{n,\lceil L^2/u\rceil\}$ and $B=L+\ln 2$. Then
+\begin{equation}\label{volume}
+ C_{\all}^{(n)}(L,\eps)\le \alpha L+O_{q,\eps}\!\left(\ln L+\frac{L^2}{Nu}\right).
+\end{equation}
+Thus a quadratic number of pairs already suffices for a logarithmic upper remainder. This is a sufficient length estimate. For a fixed finite ratio $n/L$, the displayed construction does not reach the coefficient $\alpha$ because the sign bias stays bounded away from zero and the higher-order terms contribute at order $L$. Whether every construction reaching the coefficient $\alpha$ must have $n/L\to\infty$, and whether a superlinear length suffices for a sharper than logarithmic remainder, are separate questions; the present proof establishes only the sufficient bound above.
+
+To prove this, pad the last $n-N$ pairs with thermal products. In the first $N$ positions choose $m$ on the two neighboring integers of $Nu$ with exact mean $Nu$. Draw the odd positions uniformly and independently sample each remaining even label with its conditional thermal probabilities. This preserves the exact one-qubit marginals. The mask divergence is the divergence of the count law from $\operatorname{Bin}(N,u)$, at most $O_q(\ln N)$ by Stirling's formula at the two central counts.
+
+For each $m$, use uniform signs of a fixed type with mean $s=(2m_+-m)/m>0$. Write $v=1-r^2$ and $a_\pm(\lambda)=\cosh\lambda\mp r\sinh\lambda$. An exponential bound on the probability of a nonpositive noisy sum is $\exp[m F_s(\lambda)]$, where
+\[
+ F_s(\lambda)=\tfrac{1+s}{2}\ln a_+(\lambda)+\tfrac{1-s}{2}\ln a_-(\lambda).
+\]
+At $\lambda=rs/v$, the sum of the two logarithms is even in $s$ and their difference is odd. Taylor expansion gives $F_s(rs/v)=-s^2/(2\alpha)+O_\eps(s^4)$. Take $s_0^2=2\alpha(B+K B^2/m)/m$ with $K$ a sufficiently large constant depending only on $\eps$. Since $B/m\to0$, the fourth-order remainder in $mF_{s_0}$ is bounded by a constant times $B^2/m$ uniformly for $K B/m\le1$. Hence $mF_{s_0}(rs_0/v)\le-B$. Round $m(1+s_0)/2$ upward to obtain $m_+$. At the same positive tilt this can only decrease $F_s$, so noisy majority with fair ties meets the target on both counts. The sign divergence is $m\ln2-\ln\binom{m}{m_+}\le mf(s)+\ln(m+1)$. Using $s-s_0<2/m$ and $f(s)=s^2/2+O(s^4)$ proves Eq.~\eqref{volume}. The state is diagonal in the measurement basis throughout.

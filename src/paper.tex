@@ -1,0 +1,481 @@
+\documentclass[aps,pra,reprint,amsmath,amssymb,floatfix,nofootinbib,longbibliography]{revtex4-2}
+\input{style}
+\begin{document}
+\title{\titletext}
+\input{authors}
+\date{December 21, 2026}
+\begin{abstract}
+A register of resonant qubit pairs can store a bit in the relative phase of single excitations while every qubit remains locally thermal. We interpret the local Gibbs condition as a covertness constraint for single-site energy observers. We ask for the excess free energy present before writing, with the pair analyzer fixed and the classical decision rule optimized. Nonselective pinching shows that entanglement between different pairs is never required by this readout; entanglement within a pair is a separate issue. For ideal storage, the unrestricted minimum is the binary information cost, approaching $\ln 2$ at high reliability. At the fastest error exponent attainable by fully separable registers, the cost density instead approaches $u\ln2$, where $u=2q(1-q)$ is the thermal probability that a pair carries a sign. With independent differential dephasing of surviving contrast $r$ and sufficiently many pairs, the exact unrestricted cost per unit of log-error suppression is $(1-r^2)/r^2$. This ratio is the storage noise variance divided by the squared retained signal.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Imagine reading the energy of every spin in a memory. The distributions of all energy strings are identical for the two possible messages. Yet interfering two spins at a time can reveal the message. The elementary example uses the states
+\begin{equation}
+ \ket{\Psi^\pm}=\frac{\ket{01}\pm\ket{10}}{\sqrt{2}} .
+\end{equation}
+They have the same energy and opposite signs of the exchange coherence. A local $Z$ pulse interchanges them. In a register with thermal one-spin states, however, a pair can also be empty or doubly excited. Neither outcome carries a sign. This raises a design question. Should a source spend free energy aligning the sign of every available excitation, or can it impose a single constraint on the whole register?
+
+The answer depends on what the reader can do with the list of outcomes. A reader that stops at the first sign cares about the order of the pairs. A reader that keeps the list can instead use the sign of a product or a majority. In both cases the quantum hardware can consist of identical two-spin analyzers. With that hardware fixed, can saving a longer classical record relax the demands on state preparation? In a spin realization the useful states are the singlet and the zero-magnetization triplet. Coherent control and single-shot readout of that subspace have experimental precedents~\cite{petta,barthel}. Figure~\ref{protocol} shows the additional resolution assumed here. The encoding is protected against a common phase on the two sites, as in noiseless encodings~\cite{zw,choi}. A fluctuating phase difference between the sites has a very different effect.
+
+Our resource is the excess equilibrium-referenced free energy already present before encoding. With a noninteracting Hamiltonian and fixed local Gibbs states, it is entirely due to correlations. Work on the preparation of correlations~\cite{huber,bru,optimal}, their conversion into work~\cite{work}, and quantum resource theories~\cite{resource} motivates this choice. Here the constraint on the correlations is a specified decoding error. It is important to locate the cost in the experimental cycle. A reset protocol accounts for information discarded, heat and work~\cite{landauer,sagawa,espo,reeb}, with corrections set by the physical memory, the allowed error and the time available~\cite{finite,ben,exact}. The realization of the detector has its own resource requirements~\cite{gury}. We hold the detector fixed and assign neither of these operating costs to the initial state.
+
+This separation also distinguishes the question from quantum reading with optimized probes~\cite{reading} and from the information and discrimination power of a detector~\cite{power,hirche}. Restrictions on measurements can change state discrimination even for product signals~\cite{bennett,cheng}. The setup is related in spirit to quantum data hiding~\cite{terhal,datahiding}, but it is not an LOCC hiding protocol: the reader is deliberately allowed a fixed joint analyzer on each pair, while the local thermal constraint is imposed on every physical qubit. Our detector acts jointly within a pair and has no coherent connection between pairs. We optimize classical processing of its record. The first-sign rule uses a particular stopping time, whereas sequential hypothesis testing can optimize a stopping policy~\cite{seq}. The error exponent of product signals~\cite{chernoff} supplies a useful benchmark, but a general separable source can correlate different positions through shared classical randomness.
+
+A related physical question is how many observers can independently recover a message from disjoint fragments~\cite{zurek,zwolak}, including when thermality and limited resources constrain the fragments~\cite{le,broadcast}. Here one observer has access to all the pairs. A path to low cost is precisely to leave most individual signs useless in isolation. This distinction can be seen directly in the distribution of detector outputs.
+
+The local Gibbs condition is therefore a physical covertness constraint, not an arbitrary normalization. A party restricted to single-site energy measurements sees exactly the equilibrium marginal and cannot learn the phase bit from those measurements. At the same time, the condition isolates the cost of correlations: changing the local populations would provide a simpler, but different, way to make the record distinguishable. The relative-entropy accounting used below is also deliberately narrower than a full thermodynamic cycle. Coherence and time-translation symmetry can impose additional constraints on allowed operations~\cite{lostaglio}; preparation, the writing pulse, the analyzer, and reset should be assigned separate costs in a device-level analysis.
+
+Our results have three logically distinct parts. First, the detector record admits an exact classical reduction, together with a free-energy ledger that separates information about the message from correlations left in the record. Second, for ideal storage we compare a prescribed first-sign decoder with a decoder that may use all signs; on three pairs this changes whether the minimum-cost source is fully separable, although the cost difference is small. Third, we prove two asymptotic statements: near the fastest error exponent of fully separable registers the cost density tends to $u\ln2$, while at fixed nonzero dephasing and ample length the unrestricted optimum has the exact coefficient $(1-r^2)/r^2$. These limits should not be conflated. In particular, the ideal full-record problem for arbitrary fully separable sources with unrestricted length remains open.
+
+\section{A phase memory with a fixed readout}\label{model}
+\subsection{Energy, preparation, and encoding}
+The register contains $n$ pairs $(a_j,b_j)$ with common level spacing $\Delta>0$. During storage the Hamiltonian is $H=\Delta N$, where $N$ counts excitations on all $2n$ sites. Each one-qubit marginal of $\rho$ is
+\begin{equation}
+ \tau_q=\mathrm{diag}(1-q,q),\qquad q=(1+e^{\beta\Delta})^{-1} .
+\end{equation}
+Write $\TT=\tau_q^{\otimes 2n}$ and $h(x)=-x\ln x-(1-x)\ln(1-x)$. The mean energy $2nq\Delta$ is fixed. Using natural logarithms, the dimensionless cost is
+\begin{align}
+ C(\rho)&=D(\rho\Vert\TT)=2nh(q)-S(\rho),\label{cost}\\
+ F_\beta(\rho)-F_\beta(\TT)&=k_{\rm B}T C(\rho)\quad (0<\beta<\infty).
+\end{align}
+Here $D$ is relative entropy~\cite{info}, $S$ is the von Neumann entropy, and $\beta=1/(k_{\rm B}T)$. In particular, one nat costs $k_{\rm B}T$ in free energy. At $q=1/2$ we quote the entropy deficit $2n\ln2-S(\rho)$ only. For fixed positive deficit the energy conversion diverges as $\beta\to0$.
+
+The source prepares $\rho$ before learning the fair bit $X$. The writer applies $V^X$ with $V=\prod_j Z_{a_j}$. This preserves entropy, energy populations, and the excess free energy. We compare unrestricted preparations with fully separable ones, meaning mixtures of products over all $2n$ qubits. Only the final mixture is required to have the prescribed local marginals. A phase average generated by $N$ leaves all records below unchanged and preserves full separability. It can only lower $C$, so coherences between different total-energy sectors are irrelevant to the optimum.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{protocol.pdf}
+\caption{A record read with pair analyzers. (a) The one-excitation manifold is degenerate. A phase pulse on $a$ exchanges the two readout states. (b) A source prepares the register once. The message controls local pulses, and each analyzer reports an energy sector and, when available, a sign. No operation connects different pairs during readout. (c) For the indicated record the first sign is positive, whereas the negative product of the three signs is negative. A decision rule can exploit this difference if the source prepares the corresponding correlations.}\label{protocol}
+\end{figure*}
+\subsection{What the detector resolves}
+The analyzer on one pair measures $00,11,\Psi^+,\Psi^-$. One implementation in the model rotates the two one-excitation states onto $01,10$ by a unitary confined to their degenerate subspace, then measures both occupations. Such a rotation commutes with the storage Hamiltonian. A singlet-versus-triplet measurement alone would conflate the two polarized triplets with $\Psi^+$. Our analyzer additionally resolves the excitation sector. In a semiconductor spin implementation this extra resolution would require a calibrated spin--charge conversion and charge/energy discrimination, or an equivalent controlled-exchange readout; standard singlet--triplet readout by itself is not enough~\cite{petta,barthel,burkard}. We use this as an idealized specification, without assuming that a given spin device already implements the full protocol.
+
+The full word $Y$ consists of a mask $M$, giving the odd positions and the even labels elsewhere, and signs $s_i=\pm1$ at the $m$ odd positions. The merged reader forgets the distinction between $00$ and $11$. The first-sign reader reports zero on the first plus, one on the first minus, and guesses fairly if no sign occurs. The refined and merged readers use the minimum-error classical test on their respective records. On a retained word, the second signal law is $\bar P(y)=P(\bar y)$, where the bar reverses every sign. Thus
+\begin{equation}
+ 2\Pe=\ov(P,\bar P)\equiv\sum_y\min\{P(y),\bar P(y)\} .\label{ov}
+\end{equation}
+For the specified first-sign decision we instead calculate its error directly, even if reversing that decision would do better. Throughout, a target $L$ requires $2\Pe\le e^{-L}$. We call $d=1-e^{-L}$ the target bias and $L_{\rm obs}=-\ln(2\Pe)$ the achieved log reliability. Write $C^{(n)}_{\all}$ and $C^{(n)}_{\sep}$ for minimum costs, with a star in place of $(n)$ for the infimum over all finite lengths. Unless a rule is specified we use the full record.
+
+\subsection{From differential dephasing to a classical sign error}\label{deph}
+The observable whose sign is read is the exchange operator
+\begin{equation}
+ H_{\rm ex}=\ket{01}\bra{10}+\ket{10}\bra{01}
+ =\tfrac12(\sigma_x\otimes\sigma_x+\sigma_y\otimes\sigma_y).
+\end{equation}
+Let $\Pi_o$ project onto the odd sector. Its two sign effects are $\Pi_\pm=(\Pi_o\pm H_{\rm ex})/2$. The difference of their probabilities is $2\operatorname{Re}\rho_{01,10}$ for one pair. In particular, dephasing affects the useful contrast while leaving the energy populations intact.
+
+Suppose that a random phase $\phi_i$ accumulates on the excited level of site $i$ between writing and reading. For a common phase, both odd vectors acquire the same overall phase. For differential noise take the visibility $r=\E e^{i(\phi_a-\phi_b)}$ real and nonnegative after compensating a known phase. In the Heisenberg picture the averaged channel obeys
+\begin{equation}
+ \mathcal D^*(\Pi_\pm)=(1-\eps)\Pi_\pm+\eps\Pi_\mp,
+ \qquad \eps=\frac{1-r}{2}.\label{channel}
+\end{equation}
+The even projectors are fixed. For independent identical channels across pairs the tensor product of Eq.~\eqref{channel} proves equality of the \emph{entire record laws} with independent classical sign errors, for every input, including entangled ones. For independent phase flips with probabilities $p_a,p_b$ the effective error is $p_a+p_b-2p_ap_b$. If the two site noises are independent and their coherences decay as $e^{-\gamma_i t}$, then
+\begin{equation}
+ r=e^{-\Gamma t},\qquad \Gamma=\gamma_a+\gamma_b .\label{time}
+\end{equation}
+An independent detector misassignment of probability $p_d$ multiplies $r$ by $1-2p_d$. This equivalence concerns the measured statistics. Detector errors alone leave the stored state intact. Energy relaxation, errors in the mask and correlations in the phase differences across pairs are outside Eq.~\eqref{channel} with independent errors. In particular, $T_1$ relaxation can move an odd excitation into an even sector and thus produces a mask error rather than a sign flip. A pair-frequency detuning produces a systematic phase rotation; it can be absorbed into the compensated visibility only when it is known and stable. The coefficient in Eq.~\eqref{alpha} should therefore be read as a pure-differential-dephasing result. For weak additional relaxation or detuning, it is a controlled approximation on time windows where the corresponding mask-error probability and uncompensated phase are small; a joint $T_1$--$T_2$ model would require a separate analysis.
+
+\subsection{Where the free energy resides}\label{balance}
+Let $\mathcal P$ pinch the state in the product of the pair measurement bases. Every record probability is unchanged, even after the noise in Eq.~\eqref{channel}. For either message the writer merely permutes the basis projectors. The pinching replaces the two excitation probabilities in a pair by their average and removes local coherences. This preserves each marginal $\tau_q$. Since $\TT$ is diagonal in the same basis,
+\begin{equation}
+ C(\rho)=D(\rho\Vert\mathcal P\rho)+C(\mathcal P\rho).\label{pinch}
+\end{equation}
+Consequently every unrestricted minimizer is a mixture of products of pair eigenstates. It can be prepared by drawing a classical word and preparing its pair states. Entanglement between distinct pairs is unnecessary, even with dephasing. Individual pairs in this prescription may be entangled. This does not mean that an entangled eigenstate in one decomposition certifies entanglement of the mixture.
+
+In fact, the \emph{nonselective} pinching here preserves full separability. On each pair first average a common phase generated by its excitation number. This removes matrix elements between the three energy sectors. Next, with probability $1/2$ interchange the two qubits. The swap has eigenvalues $+1,-1$ on $\Psi^+,\Psi^-$, so the second average eliminates precisely the remaining off-diagonal entries. Both operations map a product of individual qubits to a mixture of such products. Independent application on every pair implements $\mathcal P$. Conditioning on a measured sign would not have this property.
+
+This gives an exact classical formulation for both optimizations. Unrestricted word laws are constrained only by the local mean populations. Fully separable laws are mixtures of products of pair laws whose four entries $(x_0,x_2,x_+,x_-)$ satisfy
+\begin{equation}
+ |x_+-x_-|\le 2\sqrt{x_0x_2}.\label{cone}
+\end{equation}
+Only the mixture has to meet the population constraints. Indeed the partial transpose of a diagonal pair state has a block with diagonal $(x_0,x_2)$ and off-diagonal $(x_+-x_-)/2$. Positivity of the partial transpose is necessary and sufficient for two qubits~\cite{peres,hh}. Pinching a fully separable decomposition gives the stated mixture; conversely each such product is fully separable. The minimum in either case is the minimum classical divergence from the thermal word law. The difference lies in which distributions of signs and occupations can be prepared.
+
+There is a second useful accounting identity. Let $P_0$ be the ideal word law before encoding, $P$ its noisy version, $P_{\rm av}=(P+\bar P)/2$, and $T_n$ the thermal word law. The channel fixes $T_n$. For the full detector record,
+\begin{align}
+ C(\rho)={}&D(\rho\Vert\mathcal P\rho)+\mathcal L_r\nonumber\\
+ &+ I(X;Y)+D(P_{\rm av}\Vert T_n),\label{ledger}\\
+ \mathcal L_r={}&D(P_0\Vert T_n)-D(P\Vert T_n)\ge0 .\nonumber
+\end{align}
+Indeed the two message laws have equal divergence from $T_n$. Averaging them separates their mean divergence into mutual information and the divergence of the average law. For diagonal preparations with physical dephasing as above, $k_{\rm B}T\mathcal L_r$ is the free energy lost during storage. With classical readout errors it measures lost distinguishability from the thermal reference in information units. The last term describes order still visible after the message is forgotten. Only the mutual information is bounded by one bit. Binary Fano gives the common lower bound
+\begin{equation}
+ C\ge f(d)\equiv \ln2-h((1-d)/2) .\label{fano}
+\end{equation}
+\section{One sign or all signs?}\label{ideal}
+\subsection{Two preparations at the same error}
+For a thermal pair the odd probability is $u=2q(1-q)$ and the even probability is $A=1-u$. Define $\ell=-\ln A$ and $p_n=1-A^n$. Consider two sources that sample the same thermal mask. The number of useful pairs has mean $nu$ and is nonzero with probability $p_n$.
+
+The first source fixes only the first available sign to plus and chooses all later signs fairly and independently. The second fixes \emph{all} signs to plus. Each source prepares the corresponding mixture of measurement eigenstates. Both have thermal one-site marginals, since changing a sign changes neither occupation. Both give $2\Pe=A^n$. Only an empty sign list leaves any doubt about the message. Their costs differ sharply,
+\begin{equation}
+ C_{\rm one}=p_n\ln2,\qquad C_{\rm aligned}=nu\ln2.\label{two}
+\end{equation}
+Indeed fixing a previously fair sign reduces the entropy by $\ln2$. For both sources $I(X;Y)=p_n\ln2$. Averaging over messages restores the thermal law for the first source. For the second, the signs still agree with one another even when their common value is unknown. This is the last term of Eq.~\eqref{ledger}, equal to $(nu-p_n)\ln2$. For $q=1/4$ and ten pairs the same error $\Pe\simeq0.00455$ costs $0.687$ or $2.599$ nats in these preparations.
+
+The second source is fully separable across all qubits. In the order $00,11,+,-$ its single-pair state is diagonal with probabilities
+\begin{equation}
+ B_+=((1-q)^2,q^2,u,0) .\label{template}
+\end{equation}
+It is the uniform phase average of $\ket{\psi_\phi}^{\otimes2}$ with $\ket{\psi_\phi}=\sqrt{1-q}\ket0+e^{i\phi}\sqrt q\ket1$. A relative phase $\pi$ gives the reversed state $B_-$. These states possess exchange coherence even though they are separable. The first source instead conditions a definite sign on the location of the first odd pair. As we show below, at this error full separability forces the higher cost in Eq.~\eqref{two} for $n>1$.
+
+\subsection{The minimum with an ideal detector}
+For every nonempty sign list, group the word $y$ with $\bar y$. A deterministic symmetric test assigns opposite scores $w=+1,-1$ within the pair of words, reporting message zero on a positive score. Put $w=0$ on empty lists. The largest mean score over orientations equals $1-2\Pe$ by Eq.~\eqref{ov}. First sign is a particular orientation. Merging the even outcomes restricts which orientations may be chosen.
+
+Let $W_w$ be diagonal with these scores in the measurement basis. At $0<d<\min(1,2nq)$, every optimal unrestricted input for full readout has the form
+\begin{align}
+ \omega_w&=Z^{-1}\exp(aN+bW_w),\quad b>0,\label{gibbs}\\
+ Z&=Z_e+(Z_0-Z_e)\cosh b,\label{partition}\\
+ Z_e&=(1+e^{2a})^n,\qquad Z_0=(1+e^a)^{2n}.\nonumber
+\end{align}
+The derivatives of $\ln Z$ in $a,b$ equal $2nq,d$, respectively. Each admissible orientation attains the same minimum
+\begin{equation}
+ C_{\all}^{(n)}=2nh(q)+2nqa+bd-\ln Z .\label{value}
+\end{equation}
+The reason is energy degeneracy. Swapping scores within a word pair redistributes its weight at fixed energy and fixed single-site populations. The entropy is unchanged. The maximum-entropy construction~\cite{jay} and its local constraints are proved in Appendix~\ref{app:g}. The optimizer for first sign is unique. With all signs retained, the orientations give distinct minimizers.
+
+For $d\le p_n$ one can also start from the thermal register and bias only the first available sign by $d/p_n$. This gives
+\begin{equation}
+ f(d)\le C_{\all}^{(n)}\le p_n f(d/p_n).\label{sandwich}
+\end{equation}
+Thus $C_{\all}^*(L,0)=f(d)$, and the high-reliability limit is $\ln2$. The upper bound in Eq.~\eqref{sandwich} need not be the finite-length minimum. The Gibbs solution can adjust the mask statistics as well.
+
+\subsection{A six-spin change in the need for entanglement}\label{six}
+Entropy and energy alone do not decide separability~\cite{infer}. For first sign the optimizer in Eq.~\eqref{gibbs} is fully separable exactly when $n\sinh b\le1$. One can understand the obstruction by partially transposing one spin in each pair~\cite{peres}. Exchange coherence becomes a transition between $00$ and $11$. For first sign these transitions on different pairs add with equal signs. Allowing a decision on several signs introduces additional transitions that can cancel part of this sum (Appendix~\ref{app:ppt}).
+
+For $n=3$, keep the first sign when there are one or two signs. With three signs take $w=-s_1s_2s_3$. In that sector the ideal Gibbs source now biases only the triple product. Every single sign and every two-sign marginal is uniform there. The full reader can measure this third-order correlation by multiplying three classical outcomes.
+
+Choose $\sinh b=12/35$, $\cosh b=37/35$. At $q=1/2$ we have $a=0$ and $d=2/7$. First sign requires an entangled state at the minimum since $3\sinh b=36/35$. The three-sign rule admits a fully separable minimizer. Appendix~\ref{app:certificate} gives a positive product decomposition and an integer check of every matrix entry. The same local filter $e^{aN/2}$ adjusts the population of both minimizers to any $0<q<1/2$, with $d$ then fixed by Eq.~\eqref{partition}. At these targets the change in the required source class is a structural effect, not a large thermodynamic saving. In fact, at $q=1/2$ and $d=2/7$, the verified bounds are
+\begin{equation}
+ 5.78\times10^{-6}\lesssim C_{\sep,\mathrm{first}}^{(3)}-C_{\all}^{(3)}
+ \lesssim 8.29\times10^{-5}\ {\rm nat},
+\end{equation}
+while $C_{\all}^{(3)}\simeq0.0473448$ nat. Thus the example separates exact compatibility with full separability, but does not claim an appreciable reduction in free-energy cost. At these targets,
+\begin{align}
+ C_{\sep,\mathrm{full}}^{(3)}&=C_{\all,\mathrm{full}}^{(3)}=C_{\all,\mathrm{first}}^{(3)}\nonumber\\
+ &< C_{\sep,\mathrm{first}}^{(3)} .\label{gap}
+\end{align}
+This comparison allows the source to be optimized for the reader. Classical processing cannot change the entanglement of an already prepared state; it changes which correlation the source must supply. The result concerns compatibility between a source, a fixed analyzer, and a chosen decision rule, rather than a claim that recording more data itself lowers an operational writing cost. Even the merged reader suffices here. A finite-temperature example is $a=-\ln3$, giving
+\begin{equation}
+ q=\frac{4711}{18694},\quad d=\frac{2322}{9347},\quad C_{\all}^{(3)}\simeq0.041238 .
+\end{equation}
+The score bias also changes the populations, so in general $a\ne-\beta\Delta$.
+
+Remarkably, \emph{every two-qubit marginal} of the first-sign optimum in this example is separable. Qubits from different pairs share only a classical mixture of pair products. Within a pair, fix all other outcomes in Eq.~\eqref{gibbs}. Apart from a common factor, the two even weights are at least $e^{-b}$ and $e^{2a-b}$, while the difference of the odd weights is at most $2e^a\sinh b$ in magnitude. Since $\sinh b=12/35<e^{-b}=5/7$, Eq.~\eqref{cone} holds even conditionally. Averaging proves the claim. What fails for first sign is a single fully separable preparation of the \emph{joint} pattern of outcomes, not separability of any one observed pair.
+
+\section{When the number of pairs is limited}\label{rate}
+\subsection{The fastest separable decay of the error}
+For ideal storage every fully separable state obeys
+\begin{equation}
+ 2\Pe\ge A^n,\qquad n_{\min}=\lceil L/\ell\rceil .\label{capacity}
+\end{equation}
+To see the physical constraint, resolve the preparation into a classical mixture of pure single-spin products. In one component let the two populations in a pair be $p\pm v$. Its absolute sign contrast $g=|P(+)-P(-)|$ is bounded by the product of the two transverse spin amplitudes,
+\begin{align}
+ g&\le 2\sqrt{(p^2-v^2)((1-p)^2-v^2)}\nonumber\\
+  &\le u(p)-2v^2,\qquad u(p)=2p(1-p).\label{contrast}
+\end{align}
+The second inequality follows by squaring, with difference of squares $4v^2(1-2p)^2$. The overlap with the reversed law is $1-g$. The overlap of products dominates the product of overlaps, and mixing with the same weights can only increase their average overlap. Thus, with $a'$ labeling components,
+\begin{equation}
+ L_{\rm obs}\le\E_{a'}\sum_j[-\ln(1-g_{a'j})]\le n\ell .\label{chain}
+\end{equation}
+The last step uses the mean population $q$ and strict concavity of $\ell(p)=-\ln[1-u(p)]$.
+
+At equality each pair in every component has equal populations $q$ and maximal contrast. Its law is $B_+$ or $B_-$. If components disagree on the orientation at any position, a word with just that position odd adds positive overlap to the all-even probability. The orientations must therefore be fixed, though they may vary from site to site. Equation~\eqref{pinch} implies a minimum $nu\ln2$, attained precisely by the $2^n$ products of oriented $B_\pm$. An equality of record laws alone would not imply this uniqueness at minimum cost.
+
+\begin{center}
+\refstepcounter{figure}\label{fig:boundary}
+\includegraphics[width=\columnwidth]{boundary.pdf}
+
+\small Figure~\thefigure. Ideal full readout with $q=1/4$. At each integer $n$ both sources meet the same target $2\Pe=(5/8)^n$. The circles give the Gibbs minimum from Eq.~\eqref{value}. The separable cost counts all available signs on average. The dashed line is the one-bit limit.
+\end{center}
+
+Exact equality might seem fragile. In fact, for fixed $q>0$ and any sequence of \emph{feasible} targets with $L/n\to\ell$,
+\begin{equation}
+ \frac{C_{\sep}^{(n)}}{n}\longrightarrow u\ln2,\qquad C_{\all}^{(n)}\longrightarrow\ln2 .\label{near}
+\end{equation}
+This includes $n_{\min}\le n=n_{\min}+o(L)$. The second limit follows from Eq.~\eqref{sandwich}. For the first, shared randomness might in principle restore entropy by scrambling the preferred signs. Near the fastest exponent most pairs are close to aligned and the uncertainty about the orientation pattern contributes only $o(n)$ entropy. Appendix~\ref{app:stable} gives the argument, including arbitrary mixtures with no bound on the number of components. Figure~\ref{fig:boundary} shows the exact boundary.
+
+\subsection{How the comparison changes under dephasing}
+At fixed $0<r<1$, where $r$ is the real exchange visibility after storage, define
+\begin{equation}
+ z=1-\sqrt{1-r^2},\qquad \xi(q)=-\ln[1-zu(q)] .\label{xi}
+\end{equation}
+For an aligned pair the two output laws agree on the even sector. Their geometric overlap on the odd sector is $2u\sqrt{\eps(1-\eps)}$. Adding gives $e^{-\xi(q)}$. The aligned product attains $2\Pe\le e^{-n\xi(q)}$. All fully separable sources obey
+\begin{equation}
+ L_{\rm obs}\le n\xi(q)+2\sqrt{n\xi(q)} .\label{fast}
+\end{equation}
+Thus $\xi(q)$ is the maximal asymptotic rate. The cost per pair required at this rate still approaches $u\ln2$ in the sense that every saturating sequence has at least this limiting lower density, and aligned pairs attain it.
+
+There is again a strict advantage at equal length. At targets $L=n\xi(q)$,
+\begin{equation}
+ \limsup_{n\to\infty}\frac{C_{\all}^{(n)}}n\le u f(s)<u\ln2
+ =\lim_{n\to\infty}\frac{C_{\sep}^{(n)}}n\label{noisyGap}
+\end{equation}
+for some $0<s<1$. The physical reason is a fluctuation tradeoff. For aligned products the number of useful pairs fluctuates, and rare records with too few signs limit the error exponent. An unrestricted source can first narrow this number to the two integers bracketing $nu$, at a cost of only $O(\ln n)$ nats. The resulting majority error has exponent strictly larger than $\xi(q)$; the source can spend this margin by randomizing a fraction of the signs and recovering an extensive amount of entropy. Appendix~\ref{app:stable} proves the stated bounds and gives the construction. The exact unrestricted cost density at this fixed rate is not known.
+
+\section{How much does storage noise cost?}\label{abundant}
+\subsection{An observable noise scale}
+We now allow the register to grow freely. For fixed $q>0$ and $0<\eps<1/2$, the exact leading unrestricted cost is
+\begin{align}
+ \lim_{L\to\infty}\frac{C_{\all}^*(L,\eps)}{L}
+ &=\alpha=\frac{1-r^2}{r^2}=4\eps+O(\eps^2).\label{alpha}
+\end{align}
+The same limit holds at every available length sequence $n/L\to\infty$. For the exponential storage law in Eq.~\eqref{time} without detector errors, this becomes
+\begin{equation}
+ \alpha=e^{2\Gamma t}-1 .\label{observable}
+\end{equation}
+The time dependence refers to a fixed storage interval as the target error is varied. The contrast can be measured by preparing a known plus sign and comparing the two sign frequencies after storage. For example, $r=0.8$ gives $\alpha=0.5625$: each additional nat of log reliability costs $0.5625$ nats of pre-existing excess free energy to leading order. The factor $q$ controls how many sites are needed to supply a given number of signs. It drops out of the leading cost when space is abundant.
+
+To interpret Eq.~\eqref{alpha}, fix a mask with $m$ signs. Write $S$ and $S'$ for their sums before and after the noise. The exact conditional moments are
+\begin{equation}
+ \E(S'\mid S)=rS,\qquad \operatorname{Var}(S'\mid S)=m(1-r^2).
+\end{equation}
+Fixing $S=ms$ costs $mf(s)+O(\ln m)$ nats. The leading term is $ms^2/2$ when $s\to0$ and $ms^2\gg\ln m$. If the source fixes that excess, the only fluctuations left in $S'$ come from storage. A Gaussian estimate gives a tail exponent $(rms)^2/[2m(1-r^2)]$. Dividing the cost by this exponent gives $\alpha$. A source that chooses independent signs with the same bias also pays about $ms^2/2$, but carries additional fluctuations of the initial sum. Its noisy variance is $m(1-r^2s^2)$ and its weak-bias cost coefficient is $1/r^2$. The difference of one unit comes from fluctuations in the initial number of plus signs. Figure~\ref{fig:noise} illustrates the two distributions. The proof below does not presume that majority is optimal for arbitrary inputs.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{noise.pdf}
+\caption{Fluctuations at fixed mask and fixed message. (a) The source either fixes 60 of 100 signs to plus and permutes them uniformly, or draws each sign independently with plus probability $0.6$. Both means are $S=20$. (b) With $r=0.8$, the noisy means are both 16. Fixing the initial count reduces the variance from $97.44$ to $36$. Curves join exact lattice probabilities. The majority errors are 0.00497 for fixed count and 0.05410 for independent signs. The respective conditional preparation costs are 4.524 and 2.014 nats. The shaded half-line includes a tie, which counts with weight $1/2$ in the majority error. (c) Leading cost per unit of $L$ for exponential dephasing. The independent curve is the weak-bias trial, not a separable converse. The unrestricted curve gives the optimum with ample length.}\label{fig:noise}
+\end{figure*}
+
+\subsection{A construction and a bound for every decoder}
+Keep the thermal distribution of every mask. On sufficiently large masks draw fair signs conditioned on $S\ge a\sqrt m$, for $a=\sqrt{2\alpha(L+\ln4)}$. The word states preserve the thermal marginals exactly. At fixed $L$ and growing length, the probability of the conditioning event tends to $\overline\Phi(a)$, the upper tail of a standard normal. The cost tends to $-\ln\overline\Phi(a)$. The limiting noisy majority error is at most $\overline\Phi(a/\sqrt\alpha)<e^{-L}/2$. The strict inequality leaves room for a finite register. Appendix~\ref{app:noise} supplies the limit argument and an alternative fixed-count construction with an explicit length bound.
+
+For the converse, each mask presents the reader with a noisy cube of sign strings. A symmetric test must accept the opposite message on half of that cube in the uniform average. How little initial probability can the source give to strings likely to reach that decision region after noise? Borell's reverse hypercontractive inequality~\cite{borell,mos} controls the negative moments of this transition probability for every shape of decision region. Converting the negative moment to a cost bound gives, for every length and $0<p<1-r^2$,
+\begin{equation}
+ L\le\frac{r^2C}{1-p-r^2}+(p^{-1}-1)\ln2 .\label{finite}
+\end{equation}
+Taking $p$ of order $L^{-1/2}$ proves the lower coefficient in Eq.~\eqref{alpha}. The test can depend on the mask, and the signs need not be independent before storage.
+
+\subsection{What remains after the bit is forgotten?}
+For the fixed-count construction in Appendix~\ref{app:noise} with $N=\lceil L^2/u\rceil$ active pairs, Eq.~\eqref{ledger} has a simple leading split,
+\begin{align}
+ \mathcal L_r&=(1-r^2)\alpha L+o(L),\nonumber\\
+ D(P_{\rm av}\Vert T_n)&=r^2\alpha L+o(L).\label{split}
+\end{align}
+For each chosen odd count $m$ the fixed-type sign law has divergence $O(\ln m)$ from independent signs with the same mean $s$. This follows by conditioning those independent signs on a modal count. Applying the sign noise contracts that divergence. Since the output marginals have mean $rs$, the output divergence from fair signs is $mf(rs)+O(\ln m)$ by the product-reference identity. The input counterpart is $mf(s)+O(\ln m)$. Here $s\to0$, $mf(s)\sim\alpha L$, and the mask cost is $O(\ln L)$. Subtracting the at most $\ln2$ nats of message information proves Eq.~\eqref{split}. This split is a property of the specified preparation. It illustrates why the initial free energy can grow although the message contains just one bit.
+
+\subsection{Taking the ideal limit}
+At any fixed positive sign error probability, first sign alone has $\Pe\ge\eps$. The full reader can average away sign noise, subject to Eq.~\eqref{finite}. When $\eps\to0$ and $L\to\infty$ jointly, the unrestricted cost with free length stays bounded exactly when $\eps L=O(1)$. It tends to $\ln2$ if $\eps L\to0$ and is asymptotic to $4\eps L$ if $\eps L\to\infty$ (Appendix~\ref{app:noise}). For short exponential storage this control parameter is $\Gamma t L/2$ to leading order. The finite nonzero crossover function is unknown.
+\section{Discussion}\label{disc}
+\subsection{Temperature and register size}
+Cooling reduces the energy corresponding to one nat of correlation. It also makes singly occupied pairs rare. At $\beta\Delta\gg1$, $u\sim2e^{-\beta\Delta}$, and Eq.~\eqref{capacity} requires about $Le^{\beta\Delta}/2$ pairs for an ideal separable memory. In the same limit the aligned construction costs about $k_{\rm B}T L\ln2$. A reduction in free energy can therefore come at a considerable cost in hardware.
+
+For two restricted ideal problems one can give a stronger statement. For the first-sign reader with arbitrary separable inputs, and for the full reader with independent separable pairs, the optimized cost satisfies $C^*/L\to\ln2$ along \emph{every} joint path $q\downarrow0$, $L\to\infty$ (Supplemental Material, Secs.~S1 and S4). At fixed gap the corresponding free energy scales as $\Delta L\ln2/\ln[(1-q)/q]$. This ratio can tend to zero, a finite constant, or infinity. No such joint assertion is made for unrestricted-length correlated separable inputs with full readout.
+
+\subsection{Summary of asymptotic regimes}\label{summary}
+The main limits are collected in Table~\ref{tab:summary}. Costs in the table are in nats, and a statement involving $C/L$ refers to the target $2P_{\rm e}\le e^{-L}$ at fixed $q$.
+\begin{center}
+\small
+\textbf{Table 1.} Asymptotic cost statements proved in this work. ``Free length'' means the infimum over all finite registers.
+\label{tab:summary}
+\begin{tabular}{p{0.29\columnwidth}p{0.63\columnwidth}}
+\hline
+Regime & Result \\
+\hline
+Ideal, free length; unrestricted source & $C^*\to\ln2$. \\
+Ideal, free length; separable, first sign & $C^*/L\to c(q)$; $1/2<c(q)<k_q$ for $q<1/2$. \\
+Ideal, free length; independent separable pairs & $C^*/L\to k_q=u\ln2/\ell$. \\
+Ideal, fastest exponent; separable & $C/n\to u\ln2$ when $L/n\to\ell$. \\
+Ideal, free length; arbitrary separable correlations & $C^*/L$ is open; even divergence is unproved. \\
+Fixed $0<r<1$, free length; unrestricted source & $C^*/L\to(1-r^2)/r^2$. \\
+Fixed $0<r<1$, fastest exponent; separable & $C/n\to u\ln2$. \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Why length and the decision rule matter}
+For an ideal detector with free length, the independent separable coefficient is $k_q=u\ln2/\ell$. At $0<q<1/2$ a correlated separable source can do better even with first sign. The source samples a classical label before writing. Different labels specify different prefix lengths over which only the desired sign may appear. Later sites can restore the required marginal populations more cheaply. This requires no feedback from the detector. Section S2 of the Supplemental Material proves a gap above $f(d)$ for first sign at any fixed $0<d<1$, uniformly in length. Section S3 shows that $C_{\sep,\mathrm{first}}^*=c(q)L+o(L)$ and gives a variational formula for $c(q)$. For example, at $q=1/4$,
+\begin{equation}
+ 0.535544<c(q)<0.537373,\quad k_q\simeq0.553039 .
+\end{equation}
+The bounds are certified by rational arithmetic. At $q=1/2$ both coefficients equal $1/2$. These are coefficients of $L$, not finite-error costs. The full reader can use this same strategy, so its optimal separable cost has $\limsup C^*/L\le c(q)$.
+
+Does the fully separable cost still have to grow linearly with $L$ at zero noise if both the record and length are unrestricted? Our results leave even divergence open. The stability proof uses near equality in Eq.~\eqref{chain}. With much more space, the slack in that equation can itself be extensive. The partial-transpose test detects a particular Gibbs state but its signal can become exponentially small in $n$. Moreover $D(\rho\Vert\TT)$ compares to a \emph{fixed} product state. Minimizing the second argument over separable states instead gives zero on every separable candidate, so that measure alone cannot price the correlations within the separable class. Finally the noise bound loses its linear coefficient for $r=1$. The open cell is specific: arbitrary fully separable sources may share classical randomness across pairs and may choose their length. The results for independent pairs, first-sign decoding, and near-fastest finite-length operation do not resolve that larger optimization.
+
+\subsection{What a measurement can test}
+The same analyzers can detect the failure of full separability. Consider repeated ideal measurements with a known input bit zero. At $q=1/2$ assign $+1$ to $00,11,\Psi^-$ and $-1$ to $\Psi^+$. Multiply these three pair scores to obtain $J_{\rm rec}$. For the two ideal optimal sources in Sec.~\ref{six},
+\begin{equation}
+ \E J_{\rm rec}=\begin{cases}
+ -1/294 & \text{first sign},\\
+ 11/294 & \text{three-sign rule}.
+ \end{cases}\label{recscore}
+\end{equation}
+Every fully separable input gives a nonnegative mean. Indeed, the pair score operator is $\id-2\Pi_+$, whose expectation on any product spinor is nonnegative since its squared overlap with $\Psi^+$ is at most $1/2$. Multiply within each product component and average. A negative mean thus detects entanglement even when all two-qubit marginals are separable. A positive mean alone is inconclusive. The signal is small. With independent repetitions the standard error is about $1/\sqrt{N_{\rm shots}}$, so even one standard error of resolution takes about $294^2$ shots. For the same first-sign preparation the mean stays negative under independent sign errors precisely for $r>35/36$. This is a threshold for detection by this observable. A vanishing signal need not imply loss of entanglement. Appendix~\ref{app:certificate} derives the threshold and extends the test to finite temperature.
+
+For the preparation in Table~\ref{weights}, conditioning on three odd outcomes gives $\E s_i=0$ but $\E(s_1s_2s_3)=-12/37$. These averages identify which correlation carries the bit. Establishing an advantage in minimum free energy also requires information about the source. A histogram supplies $D(P_0\Vert T_n)$, a lower bound on $C$ by Eq.~\eqref{pinch}. It gives the actual cost if the prepared density matrix is known to be diagonal in the analyzer basis. Otherwise state characterization is needed. A low error alone cannot certify a low preparation cost.
+
+\section{Conclusion}
+A phase bit can be stored by constraining one collective property of a thermal record. The freedom to choose that property explains both the equality of the ideal unrestricted minima and the change in the source class required by different decision rules on six spins. The six-spin separation is a structural witness; its verified cost gap is small. Near the shortest separable length, the source has little freedom left and must align almost every useful sign. With independent differential dephasing and ample space, the relevant constraint is instead the excess of one sign over the other compared with the noise acquired during storage. The surviving exchange contrast sets the exact leading initial free-energy cost in this regime. The full ideal problem with arbitrary cross-pair classical correlations and unrestricted length remains open.
+
+\section*{Data availability}
+Sections S1--S4 of the Supplemental Material give the restricted-reader proofs. The accompanying files contain the integer certificate, data and programs for regenerating the figures and checks (Supplemental Material, Sec.~S5).
+\appendix
+\section{Ideal Gibbs optimization}\label{app:g}
+For fixed $w$ the constraint is $\Tr\rho W_w\ge d$. The full problem is the finite union over orientations. The joint spectrum of $(N,W_w)$ contains $(0,0),(2n,0)$ and $(k,\pm1)$ for $1\le k\le2n-1$. Odd $k$ can use one odd pair and interior even $k$ can use two. This shows that $(2nq,d)$ is interior to the convex hull for the stated open range. Also $|W_w|\le N$ and $|W_w|\le\id$, giving the necessary upper limit on $d$. Compactness and the interior construction give feasibility at the limit.
+
+Let $x=(2nq,d)$ and $v=(a,b)$. A closed ball of radius $\eta>0$ around $x$ lies in that hull. For $v\ne0$ some joint eigenvalue $z$ obeys $v\cdot z\ge v\cdot x+\eta\|v\|$, by comparison with $x+\eta v/\|v\|$. Thus $\ln Z-v\cdot x\ge\eta\|v\|$. Its Hessian is the covariance of the two scores under a strictly positive law. It is positive definite because the joint spectrum is not collinear. A unique finite stationary point follows, with $b>0$ by the evenness of $Z$ in $b$.
+
+For fixed mask with $m>0$, half of the $2^m$ signs have each score. They have identical computational diagonals. Summing their weights multiplies this diagonal by $\cosh b$ relative to $b=0$. The even-only multiplier is one. The resulting diagonal is invariant under pair permutations and interchanging the two members of any pair. Total number conservation excludes one-site coherences. Thus the one mean-energy constraint enforces all the local states exactly. Finally
+\begin{align}
+ C(\rho)-C(\omega_w)={}&D(\rho\Vert\omega_w)\nonumber\\
+ &+ b(\Tr\rho W_w-d) .\label{identity}
+\end{align}
+This gives uniqueness at fixed orientation and proves Eqs.~\eqref{gibbs}--\eqref{value}. At $d=0$ the minimum is thermal. At the upper endpoint the minimum value is the limit from below by compactness and continuity. We make no endpoint uniqueness claim.
+
+\section{Entanglement of the ideal minimizers}\label{app:ppt}
+Remove the invertible product filter $F=e^{aN/2}$ from $Z\omega_w$. Write $P_e^{\rm all}$ for the projector onto all-even words, $s_b=\sinh b$ and $c_b=\cosh b$. Then
+\begin{equation}
+ e^{bW_w}=\id+(c_b-1)(\id-P_e^{\rm all})+s_bW_w .
+\end{equation}
+Partially transpose the $a_j$ sites, denoting this map by $\Theta$. On a fixed mask with odd set $O$ expand the sign function as
+\begin{equation}
+ w(s)=\sum_{J\subseteq O}\widehat w_J\prod_{i\in J}s_i,\qquad
+ \widehat w_J=2^{-|O|}\sum_s w(s)\prod_{i\in J}s_i .
+\end{equation}
+Replacing $s$ by $-s$ eliminates every even degree. In the operator for a monomial, $i\in J$ contributes $H_{\rm ex}$, $i\in O\setminus J$ contributes $\Pi_o$, and the other sites carry their even-label projectors. Under $\Theta$ the exchange becomes $X=\ket{00}\bra{11}+\ket{11}\bra{00}$. Compressing to all-even words kills every term with an unused odd site. Hence the compression is $\id+s_bK$ with $K$ connecting strings that differ in an odd number of even labels. Each distance-one edge has modulus one from its singleton mask. Applying $K$ to any basis vector gives norm at least $\sqrt n$. Conjugating $K$ by the parity of the number of $11$ labels negates $K$, so its lowest eigenvalue is $-\|K\|$.
+
+On the all-even subspace $X_i$ acts as a Pauli flip of the $i$th even label. For first sign, only singleton masks survive compression, so $K=\sum_i X_i$ has norm $n$. In Sec.~\ref{six} the three-sign term survives as well, giving $K=X_1+X_2+X_3-X_1X_2X_3$. Its eigenvalues are $\pm2$ by simultaneous diagonalization.
+
+For first sign sufficiency follows by writing $W_w=\sum_j P_{<j}H_{{\rm ex},j}$ with $P_{<j}$ projecting onto an even prefix. When $ns_b\le1$ the decomposition
+\begin{align}
+ e^{bW_w}={}&(1-ns_b)\id+(c_b-1)(\id-P_e^{\rm all})\nonumber\\
+ &+s_b\sum_j(\id+P_{<j}H_{{\rm ex},j})
+\end{align}
+has separable terms. Split each prefix into the projector and its complement. On the even prefix $(\id+H_{\rm ex})/4$ is the phase average in Eq.~\eqref{template} at $q=1/2$. Restoring $F$ preserves full separability.
+
+For general $w$, let $v$ be the negative extremal eigenvector of $K$ of norm one and $z=F^{-1}v/\|F^{-1}v\|$. The witness $(\ket z\bra z)^\Theta$ has Hilbert--Schmidt norm one. Its expectation on $\omega_w$ is $(1-s_b\|K\|)/(Z\|F^{-1}v\|^2)$. The mean number at $a=0$ is $n$, so monotonicity gives $a\le0$ and $\|F^{-1}v\|^2\le e^{-2an}$. Trace norm duality and Pinsker's inequality in Eq.~\eqref{identity} give every feasible fully separable state the bound
+\begin{equation}
+ C-C_{\all}^{(n)}\ge\tfrac12\left[\frac{e^{2an}}{Z}(\sqrt n\sinh b-1)_+\right]^2.
+\end{equation}
+Here $(x)_+=\max(x,0)$. Thus $\sqrt n\sinh b>1$ rules out a separable optimum. Its converse is unproved.
+
+\section{A positive six-qubit decomposition}\label{app:certificate}
+At $a=0$ use four pair density matrices, specified by their diagonal vectors in the ordered analyzer basis,
+\begin{align}
+ 4E&=(2,2,0,0),&4J&=(0,0,2,2),\nonumber\\
+ 4P&=(1,1,2,0),&4R&=(1,1,0,2).
+\end{align}
+Here $E,J$ are equal mixtures of computational products in their sectors. The other two are $B_\pm$ at half filling. The phase averages can use the three cube roots of unity because only harmonics of order one and two have to vanish. A way to search for such a decomposition is linear feasibility over the $4^3$ tensor products. Table~\ref{weights} supplies an exact solution. No optimization is required to verify it.
+\begin{table}[!tb]
+\caption{Weights $\lambda_r$ for ordered three-pair products $r$. Divide by 294. Unlisted products have weight zero.}\label{weights}
+\centering\small
+\begin{tabular}{lr@{\quad}lr@{\quad}lr@{\quad}lr@{\quad}lr}
+\toprule
+$r$&$\lambda_r$&$r$&$\lambda_r$&$r$&$\lambda_r$&$r$&$\lambda_r$&$r$&$\lambda_r$\\\midrule
+PRE&1& EEP&1& EEJ&12& EPE&1& REE&1\\
+PPR&49& EJE&1& JRR&13& EJR&12& PRP&37\\
+ERR&1& EPP&37& PJE&10& JPP&25& EEE&9\\
+RJR&11& PEP&11& JRJ&12& JEE&1& JEJ&1\\
+RPJ&1& JJE&2& RPP&10& RJJ&13& JRE&11\\
+JER&11&&&&&&&&\\\bottomrule
+\end{tabular}
+\end{table}
+
+There are just 27 distinct entries to check. Use $e$ to designate \emph{either one} of $00,11$ without summing them. Each local vector has equal entries there, and $w$ ignores their distinction. If $v_r(i)$ is the corresponding integer entry of $4r$, form the three arrays
+\begin{equation}
+ [A_i]_{jk}=\sum_r\lambda_r v_{r_1}(i)v_{r_2}(j)v_{r_3}(k)
+\end{equation}
+in row and column order $e,+,-$. Summing the outer products gives
+\begin{align*}
+ A_e&=\begin{pmatrix}280&392&200\\392&392&392\\200&200&200\end{pmatrix},\\
+ A_+&=\begin{pmatrix}392&392&392\\392&200&392\\392&392&200\end{pmatrix},\\
+ A_-&=\begin{pmatrix}200&200&200\\200&392&200\\200&200&392\end{pmatrix}.
+\end{align*}
+For example, $[A_+]_{++}=8\times25$ from $JPP$ alone. The entries are $8\times35$ at score zero and $8(37+12w)$ elsewhere. Division by $64\times294$ gives exactly the Gibbs probabilities. Every summand and the target have zero off-diagonal entries in the \emph{same} basis. This proves equality of density operators, not merely indistinguishability by the detector. The integer-arithmetic script in the Supplemental Material (Sec.~S5) checks all 64 entries.
+
+At fixed $b$ the mean number increases continuously and strictly from zero to three as $a$ increases from $-\infty$ to zero. Applying the product filter $F$ on both sides and normalizing therefore produces each desired $q$ with $d=\partial_b\ln Z$. First sign has the same $a,b$ and an unfiltered partial transpose with negative expectation $1-3s_b=-1/35$. The fully separable feasible set is compact. It is nonempty here since $d\le p_3$ (as verified below), so uniqueness for first sign yields the strict inequality in Eq.~\eqref{gap}.
+
+To check feasibility, put $y=e^a/(1+e^a)\le1/2$. Relative to independent qubits at $y$, the Gibbs law multiplies nonempty masks by $c_b$ and renormalizes. The mean per site on all-even masks is $y^2/[y^2+(1-y)^2]\le y$, so $q\ge y$. Therefore $d\le s_b[1-(1-u(y))^3]\le p_3$.
+\subsection{A witness from the recorded outcomes}
+For either ideal source in Sec.~\ref{six} let $\lambda=e^a$. Score $00,11,+,-$ by $(\lambda^2,1,-\lambda,\lambda)$ and multiply the three scores. This is the inverse filter on the witness, up to a positive scale. The single-pair observable is $(\ket v\bra v)^\Theta$ for $\ket v=\lambda\ket{00}-\ket{11}$. Its expectation on product spinors is nonnegative. Under independent sign errors the effective observable is a mixture of this operator and its local $Z$ conjugate, so full separability still implies a nonnegative mean.
+
+Keep the preparation fixed as the visibility changes. Multiplication by the occupation weights leaves $\lambda^2(1,1,-r,r)$ per pair after averaging the errors. Therefore
+\begin{equation}
+ \E J_{\rm rec}=\frac{8\lambda^6}{Z}\big[1-3r s_b+\chi r^3s_b\big],
+\end{equation}
+where $\chi=0$ for first sign and $1$ for the modified rule. The all-even sector gives the constant. Each single-odd sector contributes $-r s_b$ in the brackets. With two signs a fair unused sign cancels the average, as it does with three signs for first sign. Only the modified rule biases the triple product. For $\lambda=r=1$, $Z=336/5$ gives Eq.~\eqref{recscore}. With $s_b=12/35$, the first-sign zero is at $r=35/36$ for every $\lambda>0$. At half filling and ideal visibility the bounded score also implies trace-norm distance at least $1/294$ from full separability. Equation~\eqref{identity} and Pinsker then lower bound the first-sign cost gap by $1/(2\cdot294^2)$ nats.
+
+\section{Separable states at the fastest rate}\label{app:stable}
+\subsection{Geometric overlap for independent positions}
+For a product of pair laws let $w_i$ denote the odd probability, $g_i$ the absolute ideal contrast and $r$ the visibility. The geometric overlap of one law with its reversal is $1-x_i$, where
+\begin{equation}
+ x_i=w_i\left[1-\sqrt{1-(rg_i/w_i)^2}\right] .\label{aff}
+\end{equation}
+Set $x_i=0$ for $w_i=0$. We consider separable pairs of mean population $p_i$ and allow $0<r\le1$. The convex function $1-\sqrt{1-r^2y^2}$ on $[0,1]$ lies below its endpoint chord $zy$. Thus $x_i\le zg_i\le zu(p_i)\le z/2\le1/2$, by averaging Eq.~\eqref{contrast} and using concavity of $u$. Equality at $1/2$ is possible for ideal signs. Write $X_0=-\sum_i\ln(1-x_i)$. For the two product laws $P,Q$,
+\begin{equation}
+ e^{-X_0-2\sqrt{X_0}}\le\ov(P,Q)\le e^{-X_0}.\label{affbound}
+\end{equation}
+To prove the lower bound take the product law $R=e^{X_0}\sqrt{PQ}$ on the common support. Its log likelihood ratio $Z'=\ln(P/Q)$ has mean zero by reversal symmetry. For $w_i>rg_i$ put $b_i=\operatorname{arctanh}(rg_i/w_i)$. Then the two odd terms are $\pm2b_i$, of combined $R$-mass $w_i\sech b_i/(1-x_i)$. Their variance contribution obeys
+\begin{equation}
+ \frac{4w_i b_i^2\sech b_i}{1-x_i}\le16x_i
+\end{equation}
+by $b_i^2\le2(\cosh b_i-1)$. If an odd term has zero common support its contribution is zero, also the limit at $b_i\to\infty$. Hence $\E_R|Z'|\le4\sqrt{X_0}$ using $\sum x_i\le X_0$. The identity $\ov=e^{-X_0}\E_R e^{-|Z'|/2}$ and Jensen prove Eq.~\eqref{affbound}.
+
+For $0<r<1$ and a pure product component with populations $p_i\pm v_i$, $x_i\le zu(p_i)$. The extension of Eq.~\eqref{xi} to $p\in[0,1]$ obeys
+\begin{equation}
+ \xi''(p)=-\frac{4z[1-z+zu(p)]}{[1-zu(p)]^2} .
+\end{equation}
+Concavity and the population constraints give $\E X_0\le n\xi(q)$, with expectation over the shared preparation label. Joint concavity of overlap, followed by Jensen for $-\ln$ and then for the square root, yields Eq.~\eqref{fast}. In the ideal case the simpler direct bound in Eq.~\eqref{chain} also works. Both arguments use the refined record, so their upper limits on reliability hold for merged data too.
+
+\subsection{How much entropy can mixing restore?}
+Let $R_*=\ell$ in the ideal case or $R_*=\xi(q)$ otherwise. In the following argument $q$ and the noise strength are fixed as $n\to\infty$. Assume $L_{\rm obs}/n\to R_*$. With $R(p)$ the corresponding rate function of population, set $b_i'=g_i$ for ideal storage and $b_i'=x_i$ otherwise. The nonnegative local loss
+\begin{equation}
+ R(q)+R'(q)(p_i-q)+\ln(1-b_i')
+\end{equation}
+vanishes only for $p_i=q$ and $g_i=u(q)$. This follows from strict concavity, Eq.~\eqref{contrast}, and $x_i\le zg_i$. In the ideal case $\ell''(p)=-8p(1-p)/(1-u(p))^2$. Rate saturation forces the mean loss per pair to vanish by the preceding bounds. For each component $a$ assign position $i$ its nearer oriented template $B_\pm$ and denote the ideal variation distance by $\delta_{ai}$. On the compact set of single-pair product spinors at any fixed positive distance from both templates, the loss has a positive minimum if the set is nonempty. Consequently $\delta_n=\E_a\sum_i\delta_{ai}/n\to0$.
+
+The orientation may still depend on $a$. To control it, let $\gamma$ be the smallest strictly positive probability in the two templates \emph{after} the channel. Mark a site if $\delta_{ai}>\gamma/2$. There store one symbol with probability at least $1/8$ under both the observed component law and its reversal, breaking ties deterministically. Such a symbol exists by averaging their common mass $1-rg_i\ge1/2$ over four symbols. Elsewhere store a blank. This produces a classical string $G$ whose expected marked fraction $b_n\le2\delta_n/\gamma$ gives
+\begin{equation}
+ H(G)\le n[h(b_n)+b_n\ln4]=o(n).
+\end{equation}
+
+Sample $G$ once and then draw two conditionally independent components $a,a'$ given $G$. Compare the observed law of $a$ with the reversed law of $a'$. This coupling has the required two mixture marginals. At each mark restrict to the stored symbol. At a blank, channel contraction ensures that every positive template entry $t$ contributes at least $t\exp(-2\delta_{ai}/\gamma)$ in the corresponding actual law. This uses $\ln(1-y)\ge-2y$ for $0\le y\le1/2$. Zero template entries require no lower estimate. Opposite orientations coincide after reversal. At the $j$ blanks of matching orientations, template overlap is $A^j$ ideally, or bounded below by Eq.~\eqref{affbound} with $X_0=j\xi(q)$ under noise. For $k$ marks the coupled overlap is therefore at least
+\begin{equation}
+ 8^{-k}\exp\!\left[-jR_*-2\sqrt{nR_*}
+ -\frac2\gamma\sum_i(\delta_{ai}+\delta_{a'i})\right].
+\end{equation}
+Concavity under mixing and Jensen yield $L_{\rm obs}\le R_*\E j+o(n)$. Since $R_*>0$, $\E j/n\to1$.
+
+If a blank has conditional plus orientation probability $p$, the minority probability is at most $2p(1-p)$, the probability that the two draws disagree. Thus the ideal one-site laws conditional on $G$ are on average $o(1)$ in variation distance from their majority templates, counting each mark with distance at most one. Entropy continuity on four outcomes~\cite{entropy} and subadditivity give
+\begin{align}
+ H(Y_0)&\le H(G)+\sum_i H(Y_{0,i}\mid G)\nonumber\\
+ &\le n[2h(q)-u\ln2]+o(n),
+\end{align}
+where $Y_0$ is the ideal word before noise and encoding. Since $C\ge2nh(q)-H(Y_0)$ this proves the claim. Saturation for a merged record implies saturation for the refined record. At ideal exact equality Eq.~\eqref{template} and the argument following Eq.~\eqref{chain} give the complete list of minimum-cost states.
+
+\subsection{A strict improvement at the same noisy rate}
+Choose $m$ on the neighboring integers of $nu$ with mean $nu$, and choose its positions uniformly. Fill other positions independently with the conditional thermal even law. Each position has the correct odd probability and both even probabilities. Consequently every local population is $q$ for any choices of signs. The mask divergence is the count divergence from $\mathrm{Bin}(n,u)$, of order at most $\ln n$ by Stirling's formula. Given $m$, choose signs uniformly with $m_+=\lceil m(1+s)/2\rceil$ pluses. For fixed $0<s<1$ this costs $nu f(s)+O_{q,s}(\ln n)$ including the mask.
+
+Put $\lambda=\tfrac12\ln[(1-\eps)/\eps]$ and $a_\pm=\cosh\lambda\mp r\sinh\lambda$. Exponential Markov gives a nonpositive noisy sum probability at most $a_+^{m_+}a_-^{m-m_+}$. At $s=1$ the limiting exponent per pair is $-u\ln a_+=-u\ln(1-z)>\xi(q)$. By continuity the inequality persists for some fixed $0<s<1$. The strict margin absorbs integer rounding and the factor two in the target. This proves Eq.~\eqref{noisyGap}.
+
+\section{Unrestricted noisy readout}\label{app:noise}
+\subsection{A lower bound uniform in length}
+Condition on the full mask $M$, whose law is the same for both messages. Let $\mu$ be the conditional sign law of message zero before noise and $U_m$ uniform on the sign cube. By the chain rule and Eq.~\eqref{pinch},
+\begin{equation}
+ \E_M D(\mu\Vert U_m)\le D(P_0\Vert T_n)\le C.
+\end{equation}
+A symmetric optimal decision reports one with probability $g(x)$ on noisy signs $x$, where $g(-x)=1-g(x)$ by taking fair ties. Thus $0\le g\le1$ and $\E_{U_m}g=1/2$. The conditional error is $e_M=\E_\mu T_rg$, with $T_r$ the independent sign-noise operator. The empty cube has $g=1/2$.
+
+Let $0<p<1-r^2$ and $t=(1-p)/r^2-1>0$. For a positive function $h$ write $\|h\|_a=(\E_{U_m}h^a)^{1/a}$ for $a\ne0$. The uniform-cube reverse hypercontractive inequality~\cite{borell,mos} at time $-\ln r$ has output exponent $-t$ and input exponent $p$, since $r^2=(1-p)/(1+t)$. Apply it to $g+\eta$ with $\eta>0$,
+\begin{equation}
+ \|T_rg+\eta\|_{-t}\ge\|g+\eta\|_p .
+\end{equation}
+Every entry of the finite transition matrix is positive for $0<r<1$. Because $g$ has positive mean, $T_rg$ has a strictly positive minimum at this fixed mask. Both finite sums pass continuously to $\eta\downarrow0$. No lower bound independent of $m$ is needed. Since $g^p\ge g$, the result is $\E_{U_m}(T_rg)^{-t}\le2^{t/p}$. The entropy variational inequality with test function $-t\ln T_rg$ gives
+\begin{align}
+ -\ln e_M&\le-\E_\mu\ln T_rg\nonumber\\
+ &\le D(\mu\Vert U_m)/t+(\ln2)/p .
+\end{align}
+Jensen over $M$ followed by subtraction of $\ln2$ proves Eq.~\eqref{finite}. Merging even labels can only increase the error. Optimizing the bound over $p$ gives
+\begin{equation}
+ C\ge\max\left\{f(d),\frac{(\sqrt{(1-r^2)(L+\ln2)}-\sqrt{\ln2})_+^2}{r^2}\right\} .\label{lb}
+\end{equation}
+Indeed, after multiplying by $1-p-r^2$, the two variable penalties are $p(L+\ln2)$ and $(1-r^2)\ln2/p$. Equalize them if the stationary point lies in the allowed interval, otherwise use zero.
+
+\subsection{Gaussian limit with the target held fixed}
+For $a=\sqrt{2\alpha(L+\ln4)}$ condition on $S\ge a\sqrt m$ when $m\ge a^2$, leaving shorter masks uniform. The cost per mask is the negative log of the conditioning probability, or zero for an unchanged mask. For fixed $a$, these costs form a bounded sequence since they converge to $-\ln\overline\Phi(a)$ and each is finite. The thermal count $m$ tends to infinity in probability for fixed $q>0$. Under the unconditioned law $(S,S')/\sqrt m$ converges jointly to $(G,rG+\sqrt{1-r^2}H)$ with independent standard Gaussians $G,H$. Both relevant boundaries have zero limiting measure and $\Pr(G\ge a)>0$. The limiting conditional probability of a nonpositive noisy sum is at most $\overline\Phi(a/\sqrt\alpha)\le e^{-L}/4$. Boundedness permits averaging over the masks. The slack ensures finite-length feasibility and proves
+\begin{equation}
+ C_{\all}^*(L,\eps)\le-\ln\overline\Phi\big(\sqrt{2\alpha(L+\ln4)}\big).\label{ub}
+\end{equation}
+This is an infimum bound for each $L,\eps$, with no exchange of a rare-event limit and a central limit theorem. By the Gaussian tail estimate $-\ln\overline\Phi(x)=x^2/2+O(\ln(2+x))$ for $x\ge0$, Eqs.~\eqref{lb} and~\eqref{ub} give the fixed-noise coefficient and the joint limits in the text. At $\eps=0$ use Eq.~\eqref{sandwich} directly.
+
+\input{finite_length}
+\subsection{Independent weak signs}
+Mix $B_+$ and $B_-$ independently at each site with mean orientation $s$. The cost is $uf(s)$ per pair. Equation~\eqref{affbound} gives rate $-\ln(1-u+u\sqrt{1-r^2s^2})$. Sending $s\to0$ after taking the large-length limit gives the trial coefficient $1/r^2$ in Fig.~\ref{fig:noise}. These mixtures are fully separable.
+\bibliography{record}
+\end{document}

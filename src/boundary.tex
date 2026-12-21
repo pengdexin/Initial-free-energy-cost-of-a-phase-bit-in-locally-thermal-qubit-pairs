@@ -1,0 +1,10 @@
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=9.1cm,height=6.1cm,xlabel={Number of pairs $n$},ylabel={Initial cost $C$ (nats)},xmin=.25,xmax=16.5,ymin=0,ymax=4.45,xtick={1,4,8,12,16},ytick={0,1,2,3,4},restrict x to domain=1:16,legend pos=north west]
+\addplot[rust,thick,mark=square*,mark size=1.65pt] table[x=n,y=sep]{boundary.dat};\addlegendentry{Fully separable}
+\addplot[sea,thick,mark=*,mark size=1.75pt] table[x=n,y=all]{boundary.dat};\addlegendentry{Unrestricted}
+\addplot[ink,dashed,forget plot,domain=1:16,samples=2] {ln(2)};
+\node[ink] at (axis cs:14,1.02){$\ln2$};\node[rust] at (axis cs:11,2.12){$nu\ln2$};
+\end{axis}\end{tikzpicture}
+\end{document}

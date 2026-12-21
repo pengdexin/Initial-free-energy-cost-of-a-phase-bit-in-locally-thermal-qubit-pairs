@@ -1,0 +1,19 @@
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.25cm},width=6.65cm,height=5.8cm,xmin=-18,xmax=54,ymin=0,xtick={-10,0,20,40},legend style={at={(.02,.98)},anchor=north west,draw=none,fill=none,font=\footnotesize,cells={anchor=west}},scaled ticks=false]
+\nextgroupplot[title={(a) Before storage},ylabel={Probability},xlabel={Initial sum $S$},ymax=1.04,ytick={0,.25,.5,.75,1}]
+\addplot[sea,thick,ycomb,mark=*,mark size=1.7pt,restrict x to domain=20:20]table[x=x,y=fixed]{hist.dat};
+\addplot[rust,dashed,thick]table[x=x,y=iid]{hist.dat};
+\node[sea,anchor=west,font=\small]at (axis cs:22,.75){Fixed};\node[sea,anchor=west,font=\small]at (axis cs:22,.65){count};
+\node[rust,font=\small]at (axis cs:0,.32){Independent};\draw[->,rust](axis cs:0,.26)--(axis cs:10,.07);
+\nextgroupplot[title={(b) After storage},xlabel={Noisy sum $S'$},ymax=.145,ytick={0,.04,.08,.12},yticklabel style={/pgf/number format/fixed}]
+\path[fill=rust!9](axis cs:-18,0) rectangle (axis cs:0,.145);\draw[black!35](axis cs:0,0)--(axis cs:0,.145);
+\addplot[sea,thick,mark=*,mark size=.77pt]table[x=x,y=outfix]{hist.dat};
+\addplot[rust,dashed,thick]table[x=x,y=outiid]{hist.dat};
+\node[font=\footnotesize,rotate=90,text=rust]at(axis cs:-9,.091){$S'\le 0$};
+\nextgroupplot[title={(c) Ample length},xmin=0,xmax=.8,xtick={0,.2,.4,.6,.8},ymax=5.2,xlabel={Storage time $\Gamma t$},ylabel={$C/L$ as $L\to\infty$}]
+\addplot[sea,thick]table[x=t,y=all]{time.dat};\addlegendentry{Unrestricted}
+\addplot[rust,thick,dashed]table[x=t,y=trial]{time.dat};\addlegendentry{Weak independent}
+\end{groupplot}\end{tikzpicture}
+\end{document}

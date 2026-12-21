@@ -1,0 +1,31 @@
+\section{A joint low-temperature and high-reliability limit}
+\begin{theorem}\label{th:cold}
+For ideal signs and every sequence $q\downarrow0$, $L\to\infty$, the fully separable first-sign cost optimized over length satisfies $C_{\sep,\mathrm{first}}^*/L\to\ln2$. The same conclusion holds for the full record with independent separable pairs. No relation between $L$ and $|\ln q|$ is imposed.
+\end{theorem}
+\begin{proof}
+The usual aligned construction at $n=\lceil L/\ell\rceil$ costs at most $k_q L+u\ln2$ with $k_q\to\ln2$. For independent pairs the ideal product bound above gives $C\ge k_q(\sqrt{1+L}-1)^2$, uniform in $q$.
+
+For first sign, fix $0<c<\ln2$. Choose $M>0$ so $e^c+e^{-M}<2$. Score outcomes $(00,11,+,-)$ by $s=(0,4,c,-M)$. For all sufficiently small $q>0$, uniformly in length,
+\[
+ \E_T e^s=1+q^2(e^4-1)+q(1-q)(e^c+e^{-M}-2)\le1.
+\]
+Consider one pair of a pure product component. Its populations are $p\pm v$, minus probability $z_-$ and total even probability $x=A(p)-2v^2$, where $A(p)=1-u(p)$. Its odd probability is $u(p)+2v^2$. The contrast bound gives $v^2\le z_-$. Hence, writing $K=M+c+4$,
+\[
+ \E s\ge cu(p)+4p^2-Kz_-\ge c\ell(p)-Kz_-,\qquad \ell(p)=-\ln A(p).
+\]
+Indeed $-\ln(1-y)\le y+y^2$ for $0\le y\le1/2$, and $u(p)^2\le4p^2$.
+
+Let $e_i$ be twice the suffix error in this component, with $e_{n+1}=1$ and $e_i=2z_{-,i}+x_i e_{i+1}$. Choose a constant $0<\delta<1$ so $c\ln[1+2(1-\delta)/\delta]\ge K$. Use the prefix preceding the first index with $e_i\ge\delta$. For a site in this prefix put $t=\min(e_{i+1},\delta)$. All deficits are positive by backward induction using the next inequality. We have
+\[
+ e_i\ge A(p_i)t+2z_{-,i}(1-t),\quad
+ \ln\frac{e_i}{t}\ge-\ell(p_i)+z_{-,i}\ln\left(1+\frac{2(1-\delta)}{\delta}\right).
+\]
+The second inequality uses $A(p_i)\le1$ and concavity of $\ln(1+az)$ on $0\le z\le1$. Thus the expected score at this site is at least $c\ln(t/e_i)$. Summation telescopes to at least $c\ln(\delta/e_1)$, also valid for an empty prefix. This compensates the unwanted minus probability without a per-site loss that would accumulate at low temperature.
+
+Let $Z$ be the largest observed prefix score including the empty prefix. Although the comparison prefix depends on the component, $Z$ depends only on the measured word. Averaging and Jensen give $\E_\rho Z\ge c(L+\ln\delta)$. Under the thermal law the exponentiated partial score is a nonnegative supermartingale, so $\Pr_T(Z\ge b)\le e^{-b}$ for $b>0$. For $0<\theta<1$, entropy duality gives
+\[
+ C\ge \theta c(L+\ln\delta)+\ln(1-\theta).
+\]
+The temperature threshold and $\delta$ depend only on $c,M$. Take the joint limit, then $\theta\uparrow1$ and $c\uparrow\ln2$.
+\end{proof}
+For a fixed gap $\Delta$, the first-sign preparation free energy is therefore asymptotic to $\Delta (\ln2)L/\ln[(1-q)/q]$. A diverging cost in nats can correspond to vanishing, bounded or diverging free energy in energy units, depending on this ratio. The ideal unrestricted cost tends to $\ln2$ in nats along the same paths.

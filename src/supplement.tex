@@ -1,0 +1,45 @@
+\documentclass[aps,pra,onecolumn,amsmath,amssymb,nofootinbib,notitlepage,11pt]{revtex4-2}
+\input{style}
+\newtheorem{theorem}{Theorem}
+\providecommand{\proof}{\par\noindent\textit{Proof.}\enspace}
+\expandafter\def\csname endproof\endcsname{\hfill$\square$\par}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thesection}{S\arabic{section}}
+\begin{document}
+\title{Supplemental Material for ``\titletext''}
+\input{authors}
+\maketitle
+This supplement concerns ideal readout, except for the reproducibility notes at the end. The resource is the relative entropy in nats to the product thermal reference. Each of the $2n$ qubits has excited-state probability $0<q\le1/2$ and no local coherence. Set $u=2q(1-q)$, $A=1-u$, $\ell=-\ln A$, $k_q=u\ln2/\ell$, and require $2\Pe\le e^{-L}=1-d$. We take the infimum over all finite lengths, denoted by a star. Fully separable preparations are mixtures of products over individual qubits. The two restrictions considered here are different: one limits correlations in the source and the other limits what the reader uses.
+
+\section{Independent pairs with full readout}
+Here the input factors over pairs, each itself separable. A product need not have identical factors. For one pair let $w$ be the odd probability and $g$ the absolute difference of the two sign probabilities. Then $g\le u$ by averaging the pure-product bound $g\le 2p(1-p)$ at pair mean $p$, and using concavity. Let $x=w(1-\sqrt{1-(g/w)^2})$, with both $x$ and $wf(g/w)$ taken as zero at $w=0$. Thus $x\le g\le u$. Define $f(s)=[(1+s)\ln(1+s)+(1-s)\ln(1-s)]/2$, using continuity at the endpoints. By data processing~\cite{info} and the chain rule, the input cost for the pair obeys
+\begin{equation}
+ C_i\ge w f(g/w)\ge x\ln2\ge k_q[-\ln(1-x)].
+\end{equation}
+For the second inequality, view $f(s)$ as a function of $y=1-\sqrt{1-s^2}$. Its derivative is $b/\sinh b$ with $s=\tanh b$, decreasing from one to zero. The chord between the endpoints gives $f(s)\ge y\ln2$. For the third inequality use the chord of the convex function $-\ln(1-x)$ on $[0,u]$.
+
+The geometric overlap of the two reversed pair laws is $1-x$. Summing gives $C\ge k_q X$ with $X=-\sum_i\ln(1-x_i)$. The product overlap bound of Appendix D of the main text gives $L\le X+2\sqrt X$, including the case of zero sign probabilities by restricting the geometric mean to the common support. Conversely use $\lceil L/\ell\rceil$ aligned pairs, each prepared by averaging two identical spinors with population $q$ over a common phase. This gives
+\begin{equation}
+ k_q(\sqrt{1+L}-1)^2\le C^*_{\sep,\mathrm{ind,full}}\le k_qL+u\ln2 .\label{ind}
+\end{equation}
+In particular the coefficient is $k_q$ at fixed $q$. For a general mixture the measured divergence does not add across positions; the proof does not extend by conditioning on the hidden preparation label.
+
+\section{A length-independent gap for first sign at fixed bias}
+Let $0<d<1$ and write $W_n$ for the first-sign score operator, with score zero on empty lists. With $T_n=\tau_q^{\otimes 2n}$ define $\Omega_n=T_n(\id+dW_n)$. This is a normalized positive state because $T_n$ commutes with $W_n$ and the thermal mean score vanishes. The logarithm of $\id+dW_n$ equals $\tfrac12\ln(1-d^2)W_n^2+W_n\operatorname{arctanh}d$. Thus a state of first-sign bias at least $d$ satisfies
+\begin{equation}
+ C(\rho)\ge D(\rho\Vert\Omega_n)+\tfrac12\ln(1-d^2)+d\operatorname{arctanh}d=D(\rho\Vert\Omega_n)+f(d).
+\end{equation}
+Fix an integer $m>1/d$. If necessary append thermal pairs; their signs are fair, so the bias and cost are unchanged. The restriction of $\Omega_n$ to the first $m$ pairs is $\Omega_m$, since after an all-even prefix the thermal suffix has zero mean score. Removing the invertible local filter $T_m^{1/2}$ and transposing the first qubit in each pair yields on the all-even sector $\id+d\sum_{j=1}^m X_j$, where $X_j$ interchanges $00$ and $11$. Its smallest eigenvalue is $1-md<0$. Consequently $\Omega_m$ has strictly positive trace-norm distance $\delta_{q,d}$ to the compact set of fully separable states. Monotonicity and Pinsker give $C\ge f(d)+\delta_{q,d}^2/2$ at every length. This proof uses consistency of the prefix marginals, absent for general full-record orientations.
+
+\input{schedule_appendix}
+
+\paragraph{Exact check of the decimal bracket.}
+For rational $x>0$ put $y=(x-1)/(x+1)$. Truncating $\ln x=2\sum_{j\ge0}y^{2j+1}/(2j+1)$ after $m$ terms has error at most $2|y|^{2m+1}/[(2m+1)(1-y^2)]$. For the mesh logarithms $x=1-u(p)$, $|y|\le1/3$. The script \texttt{rational.py} evaluates all 8193 nodes (8192 intervals) using $m=18$ terms for each logarithm. It takes the lower endpoints for all log terms with positive coefficients, and uses an upper bound on the absolute curvature. It checks the upper trial by bounding the numerator from above and the denominator from below. This certifies the bracket with rational operations only. The mesh is used solely for the numerical example, not in the variational characterization.
+
+\input{cold}
+\section{Reproducibility and interpretation of the checks}
+Run \texttt{bash reproduce.sh} from the source directory. The calculation requires no optimization service or external data. The integer check in \texttt{certificate.py} uses $R$ for the negative equatorial pair. The arrays in Appendix C are in the order $e,+,-$, with $e$ standing for either one even label. The additional tests in \texttt{audit.py} independently read Table I, check the filtered product decomposition, the conditional states and both witness means and the visibility threshold by rational arithmetic, and compare the nonselective pair pinching with the common phase and swap average. The script \texttt{chart\_data.py} solves the two ideal Gibbs constraints and compares the answer to explicit enumeration on small registers. The code \texttt{plotdata.py} forms the two binomial laws and the convolution in Fig.~3, including fair majority ties. The count 60 there is a constraint on the signs conditional on a mask, not a local population constraint.
+
+The seeded tests in \texttt{checks.py} evaluate the conditional noisy lower bound, overlap estimates for product inputs, the strict fixed-length construction and the increments of the low-temperature score. The program \texttt{volume\_check.py} solves the exponential-moment inequality directly for an integer plus count at a prescribed tilt, as an alternative to choosing the Taylor remainder constant. Its output concerns the conditional sign contribution only. These finite tests are diagnostics and do not replace the analytical limit arguments.
+\bibliography{record}
+\end{document}

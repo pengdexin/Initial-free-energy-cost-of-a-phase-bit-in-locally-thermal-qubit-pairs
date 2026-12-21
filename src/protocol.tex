@@ -1,0 +1,24 @@
+\input{figstyle}
+\begin{document}
+\begin{tikzpicture}[font=\small,>=Stealth,wire/.style={ink!70,line width=.6pt},cell/.style={rectangle,rounded corners=1.2pt,draw=sea,fill=sea!5,minimum width=1.1cm,minimum height=.56cm}]
+\foreach \x/\label in {0/{(a) Energy and phase},4.52/{(b) Parallel pair analyzers},12.13/{(c) Classical decisions}}\node[anchor=west,font=\bfseries\small,text=ink] at (\x,3.86){\label};
+\draw[->,wire] (.5,.18)--(.5,3.52);
+\foreach \y/\en/\state in {.48/0/00,3.05/2\Delta/11}{\node[left] at (.5,\y){$\en$};\draw[ink,thick](1.47,\y)--(3,\y);\node[above] at (2.24,\y){$|\state\rangle$};}
+\node[left] at (.5,1.75){$\Delta$};
+\foreach \x/\s/\c in {1.29/+/sea,3.24/-/rust}{\draw[\c,very thick](\x-.55,1.75)--(\x+.55,1.75);\node[above,text=\c] at (\x,1.75){$|\Psi^{\s}\rangle$};}
+\draw[<->,wire](1.38,1.68) to[bend right=15] node[below,inner sep=1pt]{$Z_a$}(3.16,1.68);
+\foreach \x in {4.28,11.94}\draw[black!20](\x,.13)--(\x,4.04);
+\foreach \x/\name in {5.14/Source,6.72/Write,8.26/Store,9.91/Read,11.36/Word}\node at (\x,3.32){\name};
+\node[draw=ink,fill=ink!5,rounded corners,minimum height=2.63cm,minimum width=.97cm] at (5.14,1.67){$\rho$};
+\foreach \y/\s/\c in {2.57/+/sea,1.67/-/rust,.77/-/rust}{
+\foreach \dy in {-.16,.16}\draw[wire](5.63,\y+\dy)--(9.34,\y+\dy);
+\node[draw=ink,fill=white,inner sep=1.3pt,font=\footnotesize] at (6.72,\y+.16){$Z^X$};
+\node[cell,fill=ink!4,draw=ink!60] at (8.26,\y){$\mathcal D_r$};\node[cell] at (9.91,\y){$\Pi_y$};
+\draw[->,wire](10.49,\y)--(11,\y);\node[circle,fill=\c!9,text=\c,inner sep=2.4pt] at (11.36,\y){$\s$};}
+\node[font=\scriptsize] at (5.91,2.93){$a_j$};\node[font=\scriptsize] at (5.91,2.23){$b_j$};
+\node[anchor=west] at (12.2,3.18){Three odd outcomes};
+\node[anchor=west,text=ink] at (12.2,2.69){$(s_1,s_2,s_3)=(+,-,-)$};
+\node[anchor=west] at (12.2,1.99){First sign};\node[text=sea,anchor=west] at (12.45,1.51){$s_1=+1$};
+\node[anchor=west] at (12.2,.93){Three-sign rule};\node[text=rust,anchor=west] at (12.45,.45){$-s_1s_2s_3=-1$};
+\end{tikzpicture}
+\end{document}
