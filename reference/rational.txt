@@ -1,0 +1,2 @@
+8193 rational nodes, 18 terms per log. Lower margin exceeds 1e-8. Upper ratio below 0.537373.
+Approximate margin and upper ratio: 1.2779082599890734e-08 0.5373721683490416

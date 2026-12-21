@@ -1,0 +1,28 @@
+All 64 refined probabilities agree as integers. Weight sum 294
+At q=1/2 bias = 2/7 and phase multiplier sinh b = 12/35
+PRE 1
+EEP 1
+EEJ 12
+EPE 1
+REE 1
+PPR 49
+EJE 1
+JRR 13
+EJR 12
+PRP 37
+ERR 1
+EPP 37
+PJE 10
+JPP 25
+EEE 9
+RJR 11
+PEP 11
+JRJ 12
+JEE 1
+JEJ 1
+RPJ 1
+JJE 2
+RPP 10
+RJJ 13
+JRE 11
+JER 11

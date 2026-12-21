@@ -1,0 +1,4 @@
+mean 20 variance 96 error 0.021930442130085225
+mean 20 variance 0 error 0.0
+mean 16 variance 97.44 error 0.05409606173903434
+mean 16 variance 36 error 0.004974708657627751

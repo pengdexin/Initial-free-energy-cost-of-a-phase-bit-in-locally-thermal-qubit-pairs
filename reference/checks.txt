@@ -1,0 +1,4 @@
+600 noisy conditional-law bounds passed
+250 noisy product overlaps and strict fixed-length rate improvements passed
+20000 joint-limit score increments passed
+6000 coarse-divergence derivative and progress comparisons passed
