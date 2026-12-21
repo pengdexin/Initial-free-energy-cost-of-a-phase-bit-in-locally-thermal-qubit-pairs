@@ -39,11 +39,6 @@ $$
 \frac{1 - r^{2}}{r^{2}}
 $$
 
-## Repository layout
-
-- `src/` — calculation and numerical scripts
-- `reference/` — reference material
-
 ## License
 
 Released under the [MIT license](LICENSE).
